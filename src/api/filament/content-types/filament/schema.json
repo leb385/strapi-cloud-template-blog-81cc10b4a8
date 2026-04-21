@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "filaments",
+  "info": {
+    "singularName": "filament",
+    "pluralName": "filaments",
+    "displayName": "Filament",
+    "description": "3D printing filament products"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "material_type": {
+      "type": "enumeration",
+      "enum": [
+        "PLA",
+        "ABS",
+        "PETG",
+        "TPU",
+        "ASA",
+        "Nylon",
+        "PVA",
+        "HIPS",
+        "Resin",
+        "Carbon Fiber",
+        "Wood Fill",
+        "Metal Fill",
+        "Other"
+      ],
+      "required": true
+    },
+    "color": {
+      "type": "string"
+    },
+    "color_hex": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "print_temp_min": {
+      "type": "integer"
+    },
+    "print_temp_max": {
+      "type": "integer"
+    },
+    "bed_temp_min": {
+      "type": "integer"
+    },
+    "bed_temp_max": {
+      "type": "integer"
+    },
+    "product_info": {
+      "type": "component",
+      "component": "shared.product-info",
+      "repeatable": false
+    },
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

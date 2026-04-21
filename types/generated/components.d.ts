@@ -24,6 +24,27 @@ export interface SharedMedia extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedProductInfo extends Struct.ComponentSchema {
+  collectionName: 'components_shared_product_infos';
+  info: {
+    displayName: 'Product Info';
+    icon: 'shoppingCart';
+  };
+  attributes: {
+    available: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    brand: Schema.Attribute.String;
+    currency: Schema.Attribute.Enumeration<
+      ['USD', 'EUR', 'GBP', 'CAD', 'AUD']
+    > &
+      Schema.Attribute.DefaultTo<'USD'>;
+    diameter_mm: Schema.Attribute.Decimal & Schema.Attribute.DefaultTo<1.75>;
+    price: Schema.Attribute.Decimal;
+    purchase_url: Schema.Attribute.String;
+    sku: Schema.Attribute.String;
+    weight_grams: Schema.Attribute.Integer;
+  };
+}
+
 export interface SharedQuote extends Struct.ComponentSchema {
   collectionName: 'components_shared_quotes';
   info: {
@@ -80,6 +101,7 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'shared.card': SharedCard;
       'shared.media': SharedMedia;
+      'shared.product-info': SharedProductInfo;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;

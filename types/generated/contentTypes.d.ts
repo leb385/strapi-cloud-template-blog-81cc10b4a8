@@ -597,6 +597,64 @@ export interface ApiCompanyCompany extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiFilamentFilament extends Struct.CollectionTypeSchema {
+  collectionName: 'filaments';
+  info: {
+    description: '3D printing filament products';
+    displayName: 'Filament';
+    pluralName: 'filaments';
+    singularName: 'filament';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    bed_temp_max: Schema.Attribute.Integer;
+    bed_temp_min: Schema.Attribute.Integer;
+    card: Schema.Attribute.Component<'shared.card', false>;
+    color: Schema.Attribute.String;
+    color_hex: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::filament.filament'
+    > &
+      Schema.Attribute.Private;
+    material_type: Schema.Attribute.Enumeration<
+      [
+        'PLA',
+        'ABS',
+        'PETG',
+        'TPU',
+        'ASA',
+        'Nylon',
+        'PVA',
+        'HIPS',
+        'Resin',
+        'Carbon Fiber',
+        'Wood Fill',
+        'Metal Fill',
+        'Other',
+      ]
+    > &
+      Schema.Attribute.Required;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    print_temp_max: Schema.Attribute.Integer;
+    print_temp_min: Schema.Attribute.Integer;
+    product_info: Schema.Attribute.Component<'shared.product-info', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -1199,6 +1257,7 @@ declare module '@strapi/strapi' {
       'api::author.author': ApiAuthorAuthor;
       'api::category.category': ApiCategoryCategory;
       'api::company.company': ApiCompanyCompany;
+      'api::filament.filament': ApiFilamentFilament;
       'api::global.global': ApiGlobalGlobal;
       'api::project-source.project-source': ApiProjectSourceProjectSource;
       'api::project.project': ApiProjectProject;
