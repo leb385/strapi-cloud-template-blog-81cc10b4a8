@@ -4,11 +4,62 @@
   "info": {
     "singularName": "project",
     "pluralName": "projects",
-    "displayName": "Projects"
+    "displayName": "Project",
+    "description": "Maker and fabrication projects with steps, materials, and design files"
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
-  "attributes": {}
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
+      "type": "text"
+    },
+    "difficulty_level": {
+      "type": "enumeration",
+      "enum": ["Beginner", "Intermediate", "Advanced", "Expert"]
+    },
+    "estimated_minutes": {
+      "type": "integer"
+    },
+    "required_tools": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::machine-type.machine-type"
+    },
+    "required_materials": {
+      "type": "component",
+      "component": "shared.material-quantity",
+      "repeatable": true
+    },
+    "tutorial_steps": {
+      "type": "component",
+      "component": "shared.tutorial-step",
+      "repeatable": true
+    },
+    "design_files": {
+      "type": "component",
+      "component": "shared.design-file",
+      "repeatable": true
+    },
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
+    },
+    "cover_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
 }

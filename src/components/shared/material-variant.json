@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_material_variants",
+  "info": {
+    "displayName": "Material Variant",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "variant_name": {
+      "type": "string",
+      "required": true
+    },
+    "dimensions": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "product_info": {
+      "type": "component",
+      "component": "shared.product-info",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

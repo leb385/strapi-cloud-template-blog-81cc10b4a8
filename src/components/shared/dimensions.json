@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_shared_dimensions",
+  "info": {
+    "displayName": "Dimensions",
+    "icon": "crop"
+  },
+  "options": {},
+  "attributes": {
+    "width": {
+      "type": "decimal"
+    },
+    "height": {
+      "type": "decimal"
+    },
+    "depth": {
+      "type": "decimal"
+    },
+    "thickness": {
+      "type": "decimal"
+    },
+    "unit": {
+      "type": "enumeration",
+      "enum": ["mm", "cm", "in", "ft"],
+      "default": "mm"
+    }
+  },
+  "config": {}
+}

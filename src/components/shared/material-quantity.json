@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_shared_material_quantities",
+  "info": {
+    "displayName": "Material Quantity",
+    "icon": "shoppingCart"
+  },
+  "options": {},
+  "attributes": {
+    "material": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::material.material"
+    },
+    "material_item": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::material-item.material-item"
+    },
+    "quantity": {
+      "type": "decimal"
+    },
+    "unit": {
+      "type": "enumeration",
+      "enum": ["pcs", "sheets", "mm", "cm", "in", "ft", "g", "kg", "oz", "lb"],
+      "default": "pcs"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

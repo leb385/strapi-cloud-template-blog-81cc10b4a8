@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_design_files",
+  "info": {
+    "displayName": "Design File",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["files", "images"]
+    },
+    "file_format": {
+      "type": "enumeration",
+      "enum": ["SVG", "DXF", "AI", "EPS", "PDF", "STL", "G-Code", "Other"]
+    },
+    "software": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

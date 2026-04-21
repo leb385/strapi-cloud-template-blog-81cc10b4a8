@@ -13,6 +13,72 @@ export interface SharedCard extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedDesignFile extends Struct.ComponentSchema {
+  collectionName: 'components_shared_design_files';
+  info: {
+    displayName: 'Design File';
+    icon: 'file';
+  };
+  attributes: {
+    file: Schema.Attribute.Media<'files' | 'images'>;
+    file_format: Schema.Attribute.Enumeration<
+      ['SVG', 'DXF', 'AI', 'EPS', 'PDF', 'STL', 'G-Code', 'Other']
+    >;
+    notes: Schema.Attribute.Text;
+    software: Schema.Attribute.String;
+  };
+}
+
+export interface SharedDimensions extends Struct.ComponentSchema {
+  collectionName: 'components_shared_dimensions';
+  info: {
+    displayName: 'Dimensions';
+    icon: 'crop';
+  };
+  attributes: {
+    depth: Schema.Attribute.Decimal;
+    height: Schema.Attribute.Decimal;
+    thickness: Schema.Attribute.Decimal;
+    unit: Schema.Attribute.Enumeration<['mm', 'cm', 'in', 'ft']> &
+      Schema.Attribute.DefaultTo<'mm'>;
+    width: Schema.Attribute.Decimal;
+  };
+}
+
+export interface SharedMaterialQuantity extends Struct.ComponentSchema {
+  collectionName: 'components_shared_material_quantities';
+  info: {
+    displayName: 'Material Quantity';
+    icon: 'shoppingCart';
+  };
+  attributes: {
+    material: Schema.Attribute.Relation<'oneToOne', 'api::material.material'>;
+    material_item: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::material-item.material-item'
+    >;
+    notes: Schema.Attribute.String;
+    quantity: Schema.Attribute.Decimal;
+    unit: Schema.Attribute.Enumeration<
+      ['pcs', 'sheets', 'mm', 'cm', 'in', 'ft', 'g', 'kg', 'oz', 'lb']
+    > &
+      Schema.Attribute.DefaultTo<'pcs'>;
+  };
+}
+
+export interface SharedMaterialVariant extends Struct.ComponentSchema {
+  collectionName: 'components_shared_material_variants';
+  info: {
+    displayName: 'Material Variant';
+    icon: 'layer';
+  };
+  attributes: {
+    dimensions: Schema.Attribute.Component<'shared.dimensions', false>;
+    product_info: Schema.Attribute.Component<'shared.product-info', false>;
+    variant_name: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedMedia extends Struct.ComponentSchema {
   collectionName: 'components_shared_media';
   info: {
@@ -96,16 +162,50 @@ export interface SharedSlider extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedTutorialStep extends Struct.ComponentSchema {
+  collectionName: 'components_shared_tutorial_steps';
+  info: {
+    displayName: 'Tutorial Step';
+    icon: 'layer';
+  };
+  attributes: {
+    instructions: Schema.Attribute.Blocks;
+    media: Schema.Attribute.Media<'images' | 'videos' | 'files', true>;
+    sub_steps: Schema.Attribute.Component<'shared.tutorial-sub-step', true>;
+    tips: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedTutorialSubStep extends Struct.ComponentSchema {
+  collectionName: 'components_shared_tutorial_sub_steps';
+  info: {
+    displayName: 'Tutorial Sub-Step';
+    icon: 'bulletList';
+  };
+  attributes: {
+    instructions: Schema.Attribute.Blocks;
+    media: Schema.Attribute.Media<'images' | 'videos' | 'files', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
       'shared.card': SharedCard;
+      'shared.design-file': SharedDesignFile;
+      'shared.dimensions': SharedDimensions;
+      'shared.material-quantity': SharedMaterialQuantity;
+      'shared.material-variant': SharedMaterialVariant;
       'shared.media': SharedMedia;
       'shared.product-info': SharedProductInfo;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;
       'shared.slider': SharedSlider;
+      'shared.tutorial-step': SharedTutorialStep;
+      'shared.tutorial-sub-step': SharedTutorialSubStep;
     }
   }
 }

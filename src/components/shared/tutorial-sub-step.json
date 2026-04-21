@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_shared_tutorial_sub_steps",
+  "info": {
+    "displayName": "Tutorial Sub-Step",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "instructions": {
+      "type": "blocks"
+    },
+    "media": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images", "videos", "files"]
+    }
+  },
+  "config": {}
+}

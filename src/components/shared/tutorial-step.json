@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_shared_tutorial_steps",
+  "info": {
+    "displayName": "Tutorial Step",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "instructions": {
+      "type": "blocks"
+    },
+    "tips": {
+      "type": "text"
+    },
+    "media": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images", "videos", "files"]
+    },
+    "sub_steps": {
+      "type": "component",
+      "component": "shared.tutorial-sub-step",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

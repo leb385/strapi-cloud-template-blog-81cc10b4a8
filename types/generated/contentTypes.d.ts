@@ -687,6 +687,148 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiMachineTypeMachineType extends Struct.CollectionTypeSchema {
+  collectionName: 'machine_types';
+  info: {
+    description: 'Machines and their subtypes (e.g. Laser Cutter > CO2, Fiber, UV)';
+    displayName: 'Machine Type';
+    pluralName: 'machine-types';
+    singularName: 'machine-type';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    category: Schema.Attribute.Enumeration<
+      ['Laser', 'CNC', 'FDM Printer', 'Resin Printer', 'Vinyl Cutter', 'Other']
+    >;
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::machine-type.machine-type'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::machine-type.machine-type'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::machine-type.machine-type'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiMaterialItemMaterialItem
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'material_items';
+  info: {
+    description: 'Pre-made or pre-cut material items (business card blanks, coasters, etc.)';
+    displayName: 'Material Item';
+    pluralName: 'material-items';
+    singularName: 'material-item';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    card: Schema.Attribute.Component<'shared.card', false>;
+    compatible_machines: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::machine-type.machine-type'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    dimensions: Schema.Attribute.Component<'shared.dimensions', false>;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::material-item.material-item'
+    > &
+      Schema.Attribute.Private;
+    material: Schema.Attribute.Relation<'manyToOne', 'api::material.material'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    product_info: Schema.Attribute.Component<'shared.product-info', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    quantity_per_pack: Schema.Attribute.Integer;
+    slug: Schema.Attribute.UID<'name'>;
+    subcategory: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
+  collectionName: 'materials';
+  info: {
+    description: 'Raw and sheet stock materials (plywood, acrylic, metal, etc.)';
+    displayName: 'Material';
+    pluralName: 'materials';
+    singularName: 'material';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    card: Schema.Attribute.Component<'shared.card', false>;
+    color: Schema.Attribute.String;
+    color_hex: Schema.Attribute.String;
+    compatible_machines: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::machine-type.machine-type'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    dimensions: Schema.Attribute.Component<'shared.dimensions', false>;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::material.material'
+    > &
+      Schema.Attribute.Private;
+    material_category: Schema.Attribute.Enumeration<
+      [
+        'Wood',
+        'Acrylic',
+        'Metal',
+        'Fabric',
+        'Paper',
+        'Foam',
+        'Leather',
+        'Composite',
+        'Other',
+      ]
+    >;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    product_info: Schema.Attribute.Component<'shared.product-info', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    subcategory: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    variants: Schema.Attribute.Component<'shared.material-variant', true>;
+  };
+}
+
 export interface ApiProjectSourceProjectSource
   extends Struct.CollectionTypeSchema {
   collectionName: 'project_sources';
@@ -718,7 +860,8 @@ export interface ApiProjectSourceProjectSource
 export interface ApiProjectProject extends Struct.CollectionTypeSchema {
   collectionName: 'projects';
   info: {
-    displayName: 'Projects';
+    description: 'Maker and fabrication projects with steps, materials, and design files';
+    displayName: 'Project';
     pluralName: 'projects';
     singularName: 'project';
   };
@@ -726,16 +869,35 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    card: Schema.Attribute.Component<'shared.card', false>;
+    cover_image: Schema.Attribute.Media<'images'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    design_files: Schema.Attribute.Component<'shared.design-file', true>;
+    difficulty_level: Schema.Attribute.Enumeration<
+      ['Beginner', 'Intermediate', 'Advanced', 'Expert']
+    >;
+    estimated_minutes: Schema.Attribute.Integer;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::project.project'
     > &
       Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
+    required_materials: Schema.Attribute.Component<
+      'shared.material-quantity',
+      true
+    >;
+    required_tools: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::machine-type.machine-type'
+    >;
+    slug: Schema.Attribute.UID<'name'>;
+    tutorial_steps: Schema.Attribute.Component<'shared.tutorial-step', true>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1259,6 +1421,9 @@ declare module '@strapi/strapi' {
       'api::company.company': ApiCompanyCompany;
       'api::filament.filament': ApiFilamentFilament;
       'api::global.global': ApiGlobalGlobal;
+      'api::machine-type.machine-type': ApiMachineTypeMachineType;
+      'api::material-item.material-item': ApiMaterialItemMaterialItem;
+      'api::material.material': ApiMaterialMaterial;
       'api::project-source.project-source': ApiProjectSourceProjectSource;
       'api::project.project': ApiProjectProject;
       'plugin::content-releases.release': PluginContentReleasesRelease;
