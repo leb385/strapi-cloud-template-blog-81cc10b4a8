@@ -9,7 +9,8 @@
     "material": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::material.material"
+      "target": "api::material.material",
+      "required": true
     },
     "material_item": {
       "type": "relation",

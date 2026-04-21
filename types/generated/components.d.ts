@@ -52,7 +52,8 @@ export interface SharedMaterialQuantity extends Struct.ComponentSchema {
     icon: 'shoppingCart';
   };
   attributes: {
-    material: Schema.Attribute.Relation<'manyToOne', 'api::material.material'>;
+    material: Schema.Attribute.Relation<'manyToOne', 'api::material.material'> &
+      Schema.Attribute.Required;
     material_item: Schema.Attribute.Relation<
       'manyToOne',
       'api::material-item.material-item'
