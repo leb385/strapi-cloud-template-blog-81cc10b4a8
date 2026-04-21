@@ -8,12 +8,12 @@
   "attributes": {
     "material": {
       "type": "relation",
-      "relation": "oneToOne",
+      "relation": "manyToOne",
       "target": "api::material.material"
     },
     "material_item": {
       "type": "relation",
-      "relation": "oneToOne",
+      "relation": "manyToOne",
       "target": "api::material-item.material-item"
     },
     "quantity": {

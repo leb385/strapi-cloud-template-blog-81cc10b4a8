@@ -10,7 +10,7 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["files", "images"]
+      "allowedTypes": ["files"]
     },
     "file_format": {
       "type": "enumeration",

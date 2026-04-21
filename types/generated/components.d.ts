@@ -20,7 +20,7 @@ export interface SharedDesignFile extends Struct.ComponentSchema {
     icon: 'file';
   };
   attributes: {
-    file: Schema.Attribute.Media<'files' | 'images'>;
+    file: Schema.Attribute.Media<'files'>;
     file_format: Schema.Attribute.Enumeration<
       ['SVG', 'DXF', 'AI', 'EPS', 'PDF', 'STL', 'G-Code', 'Other']
     >;
@@ -52,9 +52,9 @@ export interface SharedMaterialQuantity extends Struct.ComponentSchema {
     icon: 'shoppingCart';
   };
   attributes: {
-    material: Schema.Attribute.Relation<'oneToOne', 'api::material.material'>;
+    material: Schema.Attribute.Relation<'manyToOne', 'api::material.material'>;
     material_item: Schema.Attribute.Relation<
-      'oneToOne',
+      'manyToOne',
       'api::material-item.material-item'
     >;
     notes: Schema.Attribute.String;
