@@ -45,6 +45,17 @@ export interface SharedDimensions extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedMachineFeature extends Struct.ComponentSchema {
+  collectionName: 'components_shared_machine_features';
+  info: {
+    displayName: 'Machine Feature';
+    icon: 'puzzle';
+  };
+  attributes: {
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedMaterialQuantity extends Struct.ComponentSchema {
   collectionName: 'components_shared_material_quantities';
   info: {
@@ -197,6 +208,7 @@ declare module '@strapi/strapi' {
       'shared.card': SharedCard;
       'shared.design-file': SharedDesignFile;
       'shared.dimensions': SharedDimensions;
+      'shared.machine-feature': SharedMachineFeature;
       'shared.material-quantity': SharedMaterialQuantity;
       'shared.material-variant': SharedMaterialVariant;
       'shared.media': SharedMedia;

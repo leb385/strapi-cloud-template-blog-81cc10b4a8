@@ -23,12 +23,29 @@
     "description": {
       "type": "text"
     },
+    "visibility": {
+      "type": "enumeration",
+      "enum": ["Public", "Private"],
+      "default": "Public",
+      "required": true
+    },
     "difficulty_level": {
       "type": "enumeration",
       "enum": ["Beginner", "Intermediate", "Advanced", "Expert"]
     },
     "estimated_minutes": {
       "type": "integer"
+    },
+    "added_by": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "categories": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::category.category",
+      "inversedBy": "projects"
     },
     "required_tools": {
       "type": "relation",

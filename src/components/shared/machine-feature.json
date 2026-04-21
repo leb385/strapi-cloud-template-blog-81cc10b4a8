@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_shared_machine_features",
+  "info": {
+    "displayName": "Machine Feature",
+    "icon": "puzzle"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "config": {}
+}

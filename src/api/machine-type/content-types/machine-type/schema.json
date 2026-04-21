@@ -27,6 +27,39 @@
       "type": "enumeration",
       "enum": ["Laser", "CNC", "FDM Printer", "Resin Printer", "Vinyl Cutter", "Other"]
     },
+    "manufacturer": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "work_area": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "machine_footprint": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "max_speed_mm_per_min": {
+      "type": "integer"
+    },
+    "max_power_watts": {
+      "type": "integer"
+    },
+    "max_layer_height_mm": {
+      "type": "decimal"
+    },
+    "min_layer_height_mm": {
+      "type": "decimal"
+    },
+    "features": {
+      "type": "component",
+      "component": "shared.machine-feature",
+      "repeatable": true
+    },
     "image": {
       "type": "media",
       "multiple": false,

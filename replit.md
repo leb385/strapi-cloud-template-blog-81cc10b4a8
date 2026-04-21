@@ -11,18 +11,16 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - **Port**: 5000
 
 ## Collections
-- `article` — Blog articles with authors, categories, rich content blocks
-- `author` — Article authors
-- `category` — Article categories
+- `category` — Project categories (manyToMany to projects for sorting/filtering)
 - `about` — Single type about page
 - `global` — Single type global site settings
-- `project` — Maker/fabrication projects with difficulty, steps, materials, design files
-- `project-source` — Source references for projects
+- `project` — Maker/fabrication projects with difficulty, steps, materials, design files, visibility (Public/Private), added_by user relation, categories
 - `filament` — 3D printing filaments with material type, temps, product info
-- `machine-type` — Machines with parent/child hierarchy (e.g. Laser Cutter → CO2, Fiber, UV)
+- `machine-type` — Machines with parent/child hierarchy, manufacturer, model, build/footprint dimensions, features list
 - `material` — Raw/sheet stock materials (plywood, acrylic, etc.) with variants and machine compatibility
 - `material-item` — Pre-made/pre-cut items (business card blanks, etc.) linked to a base material
 - `company` — Company entries
+- `plugin::users-permissions.user` — Extended with display_name, avatar (image), about (text)
 
 ## Shared Components
 - `shared/card` — Title, description, image card
@@ -38,6 +36,7 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - `shared/tutorial-step` — Step title, instructions (blocks), tips, media, repeatable sub-steps
 - `shared/tutorial-sub-step` — Sub-step title, instructions, media
 - `shared/design-file` — File attachment, format (SVG/DXF/AI/EPS/PDF/STL/G-Code), software, notes
+- `shared/machine-feature` — Single feature name string (repeatable on machine-type)
 
 ## Project Structure
 - `src/api/` - All collection types (controller/routes/services/schema per collection)
