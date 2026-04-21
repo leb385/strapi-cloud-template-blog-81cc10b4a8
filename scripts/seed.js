@@ -3,7 +3,7 @@
 const fs = require('fs-extra');
 const path = require('path');
 const mime = require('mime-types');
-const { categories, authors, articles, global, about } = require('../data/data.json');
+const { categories, authors, articles, global, about, machineTypes, materials, materialItems } = require('../data/data.json');
 
 async function seedExampleApp() {
   const shouldImportSeedData = await isFirstRun();
@@ -222,6 +222,107 @@ async function importCategories() {
   }
 }
 
+async function findMachineTypeByName(name) {
+  const results = await strapi.documents('api::machine-type.machine-type').findMany({
+    filters: { name: { $eq: name } },
+    limit: 1,
+  });
+  return results[0] || null;
+}
+
+async function importMachineTypes() {
+  const parents = machineTypes.filter((mt) => !mt.parent);
+  const children = machineTypes.filter((mt) => mt.parent);
+
+  for (const mt of parents) {
+    const existing = await findMachineTypeByName(mt.name);
+    if (!existing) {
+      const { parent: _p, ...data } = mt;
+      await createEntry({ model: 'machine-type', entry: data });
+    }
+  }
+
+  for (const mt of children) {
+    const existing = await findMachineTypeByName(mt.name);
+    if (!existing) {
+      const parentEntry = await findMachineTypeByName(mt.parent);
+      const { parent: _p, ...data } = mt;
+      await createEntry({
+        model: 'machine-type',
+        entry: {
+          ...data,
+          parent: parentEntry ? parentEntry.documentId : undefined,
+        },
+      });
+    }
+  }
+}
+
+async function findMaterialByName(name) {
+  const results = await strapi.documents('api::material.material').findMany({
+    filters: { name: { $eq: name } },
+    limit: 1,
+  });
+  return results[0] || null;
+}
+
+async function importMaterials() {
+  for (const mat of materials) {
+    const existing = await findMaterialByName(mat.name);
+    if (!existing) {
+      const compatibleMachineDocIds = [];
+      for (const machineName of (mat.compatible_machines || [])) {
+        const machineEntry = await findMachineTypeByName(machineName);
+        if (machineEntry) {
+          compatibleMachineDocIds.push(machineEntry.documentId);
+        }
+      }
+
+      const { compatible_machines: _cm, ...data } = mat;
+      await createEntry({
+        model: 'material',
+        entry: {
+          ...data,
+          compatible_machines: compatibleMachineDocIds,
+          publishedAt: Date.now(),
+        },
+      });
+    }
+  }
+}
+
+async function importMaterialItems() {
+  for (const item of materialItems) {
+    const existingResults = await strapi.documents('api::material-item.material-item').findMany({
+      filters: { name: { $eq: item.name } },
+      limit: 1,
+    });
+    const existing = existingResults[0] || null;
+
+    if (!existing) {
+      const materialEntry = await findMaterialByName(item.material);
+      const compatibleMachineDocIds = [];
+      for (const machineName of (item.compatible_machines || [])) {
+        const machineEntry = await findMachineTypeByName(machineName);
+        if (machineEntry) {
+          compatibleMachineDocIds.push(machineEntry.documentId);
+        }
+      }
+
+      const { material: _m, compatible_machines: _cm, ...data } = item;
+      await createEntry({
+        model: 'material-item',
+        entry: {
+          ...data,
+          material: materialEntry ? materialEntry.documentId : undefined,
+          compatible_machines: compatibleMachineDocIds,
+          publishedAt: Date.now(),
+        },
+      });
+    }
+  }
+}
+
 async function importAuthors() {
   for (const author of authors) {
     const avatar = await checkFileExistsBeforeUpload([author.avatar]);
@@ -244,6 +345,9 @@ async function importSeedData() {
     author: ['find', 'findOne'],
     global: ['find', 'findOne'],
     about: ['find', 'findOne'],
+    'machine-type': ['find', 'findOne'],
+    material: ['find', 'findOne'],
+    'material-item': ['find', 'findOne'],
   });
 
   // Create all entries
@@ -252,6 +356,18 @@ async function importSeedData() {
   await importArticles();
   await importGlobal();
   await importAbout();
+  await importMachineTypes();
+  await importMaterials();
+  await importMaterialItems();
+
+  const [machineTypeCount, materialCount, materialItemCount] = await Promise.all([
+    strapi.documents('api::machine-type.machine-type').count(),
+    strapi.documents('api::material.material').count(),
+    strapi.documents('api::material-item.material-item').count(),
+  ]);
+  console.log(
+    `Seed complete — machine types: ${machineTypeCount}, materials: ${materialCount}, material items: ${materialItemCount}`
+  );
 }
 
 async function main() {

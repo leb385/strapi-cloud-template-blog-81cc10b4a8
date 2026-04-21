@@ -237,5 +237,205 @@
         }
       ]
     }
+  ],
+  "machineTypes": [
+    {
+      "name": "Laser Cutter",
+      "slug": "laser-cutter",
+      "description": "Uses a focused laser beam to cut or engrave materials. Ideal for wood, acrylic, leather, and thin metals.",
+      "category": "Laser"
+    },
+    {
+      "name": "CNC Router",
+      "slug": "cnc-router",
+      "description": "A computer-controlled cutting machine that uses a rotating bit to carve, cut, and shape wood, plastics, and soft metals.",
+      "category": "CNC"
+    },
+    {
+      "name": "FDM Printer",
+      "slug": "fdm-printer",
+      "description": "Fused Deposition Modelling printer that builds parts layer by layer from thermoplastic filament.",
+      "category": "FDM Printer"
+    },
+    {
+      "name": "Resin Printer",
+      "slug": "resin-printer",
+      "description": "Uses UV light to cure liquid resin into highly detailed solid parts. Excellent for miniatures and jewellery.",
+      "category": "Resin Printer"
+    },
+    {
+      "name": "Vinyl Cutter",
+      "slug": "vinyl-cutter",
+      "description": "Cuts vinyl, heat-transfer film, and thin cardstock using a small blade guided by computer software.",
+      "category": "Vinyl Cutter"
+    },
+    {
+      "name": "CO2 Laser",
+      "slug": "co2-laser",
+      "description": "Gas laser that operates at 10,600 nm. Excellent for cutting and engraving organic materials and acrylic.",
+      "category": "Laser",
+      "parent": "Laser Cutter"
+    },
+    {
+      "name": "Fiber Laser",
+      "slug": "fiber-laser",
+      "description": "Solid-state laser with a 1,064 nm wavelength. Highly efficient for marking and cutting metals.",
+      "category": "Laser",
+      "parent": "Laser Cutter"
+    },
+    {
+      "name": "UV Laser",
+      "slug": "uv-laser",
+      "description": "Short-wavelength diode laser ideal for cold marking on sensitive materials like glass and coated metals.",
+      "category": "Laser",
+      "parent": "Laser Cutter"
+    },
+    {
+      "name": "Desktop CNC Router",
+      "slug": "desktop-cnc-router",
+      "description": "Compact CNC router suited to hobbyists and small workshops, typically handling work areas up to 600 × 900 mm.",
+      "category": "CNC",
+      "parent": "CNC Router"
+    },
+    {
+      "name": "Industrial CNC Router",
+      "slug": "industrial-cnc-router",
+      "description": "Full-size, high-power router for production environments, capable of cutting sheet goods at full 4 × 8 ft scale.",
+      "category": "CNC",
+      "parent": "CNC Router"
+    },
+    {
+      "name": "Cartesian FDM Printer",
+      "slug": "cartesian-fdm-printer",
+      "description": "Classic FDM design where the printhead moves along X and Y axes while the bed moves along Z.",
+      "category": "FDM Printer",
+      "parent": "FDM Printer"
+    },
+    {
+      "name": "CoreXY FDM Printer",
+      "slug": "corexy-fdm-printer",
+      "description": "High-speed FDM design where both motors drive the printhead simultaneously for faster, more precise movement.",
+      "category": "FDM Printer",
+      "parent": "FDM Printer"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Plywood",
+      "slug": "plywood",
+      "description": "Cross-laminated wood veneer sheets offering excellent strength-to-weight ratio. A staple for laser cutting and CNC routing.",
+      "material_category": "Wood",
+      "subcategory": "Sheet Stock",
+      "compatible_machines": ["Laser Cutter", "CNC Router"],
+      "dimensions": {
+        "width": 600,
+        "height": 300,
+        "thickness": 3,
+        "unit": "mm"
+      }
+    },
+    {
+      "name": "MDF",
+      "slug": "mdf",
+      "description": "Medium-Density Fibreboard with a smooth, uniform surface ideal for engraving and cutting intricate shapes.",
+      "material_category": "Wood",
+      "subcategory": "Sheet Stock",
+      "compatible_machines": ["Laser Cutter", "CNC Router"],
+      "dimensions": {
+        "width": 600,
+        "height": 300,
+        "thickness": 6,
+        "unit": "mm"
+      }
+    },
+    {
+      "name": "Cast Acrylic",
+      "slug": "cast-acrylic",
+      "description": "Premium cell-cast acrylic sheet with excellent optical clarity and clean laser-cut edges. Available in many colours.",
+      "material_category": "Acrylic",
+      "subcategory": "Sheet Stock",
+      "compatible_machines": ["Laser Cutter", "CNC Router"],
+      "dimensions": {
+        "width": 600,
+        "height": 400,
+        "thickness": 3,
+        "unit": "mm"
+      }
+    },
+    {
+      "name": "Extruded Acrylic",
+      "slug": "extruded-acrylic",
+      "description": "More affordable than cast acrylic. Cuts cleanly with a CO2 laser; edges are slightly less polished.",
+      "material_category": "Acrylic",
+      "subcategory": "Sheet Stock",
+      "compatible_machines": ["Laser Cutter"],
+      "dimensions": {
+        "width": 600,
+        "height": 400,
+        "thickness": 3,
+        "unit": "mm"
+      }
+    },
+    {
+      "name": "Mild Steel Sheet",
+      "slug": "mild-steel-sheet",
+      "description": "Low-carbon steel sheet suitable for CNC routing with carbide tooling or cutting with a fiber laser.",
+      "material_category": "Metal",
+      "subcategory": "Sheet Stock",
+      "compatible_machines": ["CNC Router", "Fiber Laser"],
+      "dimensions": {
+        "width": 500,
+        "height": 500,
+        "thickness": 1.5,
+        "unit": "mm"
+      }
+    }
+  ],
+  "materialItems": [
+    {
+      "name": "Business Card Blanks",
+      "slug": "business-card-blanks",
+      "description": "Pre-cut 3 mm plywood blanks in standard business card size, ready for laser engraving.",
+      "subcategory": "Blanks",
+      "material": "Plywood",
+      "compatible_machines": ["Laser Cutter", "CO2 Laser"],
+      "quantity_per_pack": 50,
+      "dimensions": {
+        "width": 85,
+        "height": 55,
+        "thickness": 3,
+        "unit": "mm"
+      }
+    },
+    {
+      "name": "Coaster Blanks",
+      "slug": "coaster-blanks",
+      "description": "Round 90 mm MDF blanks, 6 mm thick, perfect for laser engraved custom coasters.",
+      "subcategory": "Blanks",
+      "material": "MDF",
+      "compatible_machines": ["Laser Cutter", "CO2 Laser"],
+      "quantity_per_pack": 20,
+      "dimensions": {
+        "width": 90,
+        "height": 90,
+        "thickness": 6,
+        "unit": "mm"
+      }
+    },
+    {
+      "name": "Keychain Blanks",
+      "slug": "keychain-blanks",
+      "description": "Small cast acrylic rectangles with a pre-drilled hole, ideal for laser-cut and engraved keychains.",
+      "subcategory": "Blanks",
+      "material": "Cast Acrylic",
+      "compatible_machines": ["Laser Cutter", "CO2 Laser"],
+      "quantity_per_pack": 100,
+      "dimensions": {
+        "width": 60,
+        "height": 30,
+        "thickness": 3,
+        "unit": "mm"
+      }
+    }
   ]
 }
