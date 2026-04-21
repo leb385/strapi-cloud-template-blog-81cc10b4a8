@@ -1,0 +1,14 @@
+{
+  "kind": "collectionType",
+  "collectionName": "project_sources",
+  "info": {
+    "singularName": "project-source",
+    "pluralName": "project-sources",
+    "displayName": "project-source"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {}
+}
