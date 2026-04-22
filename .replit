@@ -16,6 +16,9 @@ ADMIN_JWT_SECRET = "tkKLqNFMKBMf6ta1cZ0/1sOLu0y5z+088LbTpXXRBJY="
 TRANSFER_TOKEN_SALT = "dNBiZxiqMDejvEsJumOxsg=="
 JWT_SECRET = "yXcNSQC6duZ4PlvelQ3uHOQ9Z+P2hyDWTjSo9T8xvL8="
 
+[userenv.production]
+DATABASE_CLIENT = "postgres"
+
 [workflows]
 runButton = "Project"
 
