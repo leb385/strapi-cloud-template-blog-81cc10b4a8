@@ -101,6 +101,18 @@
       "relation": "oneToMany",
       "target": "api::laser-cutter.laser-cutter",
       "mappedBy": "parent"
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "mappedBy": "laser_cutters"
+    },
+    "compatible_materials": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::material.material",
+      "mappedBy": "compatible_laser_cutters"
     }
   }
 }

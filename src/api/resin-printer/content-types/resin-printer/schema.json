@@ -84,6 +84,18 @@
       "relation": "oneToMany",
       "target": "api::resin-printer.resin-printer",
       "mappedBy": "parent"
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "mappedBy": "resin_printers"
+    },
+    "compatible_materials": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::material.material",
+      "mappedBy": "compatible_resin_printers"
     }
   }
 }

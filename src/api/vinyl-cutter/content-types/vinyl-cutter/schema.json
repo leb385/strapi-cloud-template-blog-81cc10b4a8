@@ -74,6 +74,18 @@
       "relation": "oneToMany",
       "target": "api::vinyl-cutter.vinyl-cutter",
       "mappedBy": "parent"
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "mappedBy": "vinyl_cutters"
+    },
+    "compatible_materials": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::material.material",
+      "mappedBy": "compatible_vinyl_cutters"
     }
   }
 }

@@ -79,3 +79,6 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - All specialized machine collections (laser-cutter, cnc-router, fdm-printer, resin-printer, three-d-scanner, vinyl-cutter) also use self-referential parent/child relations
 - FDM printer filament diameter enum uses "dia_1_75" and "dia_2_85" (Strapi v5 enum values must start with a letter)
 - `three-d-scanner` folder name avoids leading digit; singularName is `three-d-scanner`, displayName is "3D Scanner"
+- Projects link to specialized machines via manyToMany fields: `laser_cutters`, `cnc_routers`, `fdm_printers`, `resin_printers`, `three_d_scanners`, `vinyl_cutters` (in addition to legacy `required_tools` → machine-type)
+- Materials link to specialized machines via: `compatible_laser_cutters`, `compatible_cnc_routers`, `compatible_fdm_printers`, `compatible_resin_printers`, `compatible_three_d_scanners`, `compatible_vinyl_cutters` (in addition to legacy `compatible_machines` → machine-type)
+- All specialized machine schemas carry inverse `projects` and `compatible_materials` manyToMany back-relations

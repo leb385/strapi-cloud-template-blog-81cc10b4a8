@@ -97,6 +97,18 @@
       "relation": "oneToMany",
       "target": "api::cnc-router.cnc-router",
       "mappedBy": "parent"
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "mappedBy": "cnc_routers"
+    },
+    "compatible_materials": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::material.material",
+      "mappedBy": "compatible_cnc_routers"
     }
   }
 }

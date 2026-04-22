@@ -52,6 +52,42 @@
       "relation": "manyToMany",
       "target": "api::machine-type.machine-type"
     },
+    "laser_cutters": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::laser-cutter.laser-cutter",
+      "inversedBy": "projects"
+    },
+    "cnc_routers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::cnc-router.cnc-router",
+      "inversedBy": "projects"
+    },
+    "fdm_printers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::fdm-printer.fdm-printer",
+      "inversedBy": "projects"
+    },
+    "resin_printers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::resin-printer.resin-printer",
+      "inversedBy": "projects"
+    },
+    "three_d_scanners": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::three-d-scanner.three-d-scanner",
+      "inversedBy": "projects"
+    },
+    "vinyl_cutters": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::vinyl-cutter.vinyl-cutter",
+      "inversedBy": "projects"
+    },
     "required_materials": {
       "type": "component",
       "component": "shared.material-quantity",

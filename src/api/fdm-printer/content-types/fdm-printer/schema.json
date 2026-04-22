@@ -101,6 +101,18 @@
       "relation": "oneToMany",
       "target": "api::fdm-printer.fdm-printer",
       "mappedBy": "parent"
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "mappedBy": "fdm_printers"
+    },
+    "compatible_materials": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::material.material",
+      "mappedBy": "compatible_fdm_printers"
     }
   }
 }

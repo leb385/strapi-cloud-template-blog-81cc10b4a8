@@ -81,6 +81,18 @@
       "relation": "oneToMany",
       "target": "api::three-d-scanner.three-d-scanner",
       "mappedBy": "parent"
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "mappedBy": "three_d_scanners"
+    },
+    "compatible_materials": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::material.material",
+      "mappedBy": "compatible_three_d_scanners"
     }
   }
 }
