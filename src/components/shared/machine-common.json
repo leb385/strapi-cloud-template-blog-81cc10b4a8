@@ -1,0 +1,50 @@
+{
+  "collectionName": "components_shared_machine_commons",
+  "info": {
+    "displayName": "Machine Common",
+    "icon": "cog",
+    "description": "Universal machine specifications shared across all machine types"
+  },
+  "options": {},
+  "attributes": {
+    "machine_footprint": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "weight_kg": {
+      "type": "decimal"
+    },
+    "connectivity": {
+      "type": "json"
+    },
+    "voltage_v": {
+      "type": "integer"
+    },
+    "amperage_a": {
+      "type": "decimal"
+    },
+    "electrical_phase": {
+      "type": "enumeration",
+      "enum": ["Single Phase", "Three Phase"]
+    },
+    "dust_collection_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "dust_collection_cfm": {
+      "type": "decimal"
+    },
+    "compressed_air_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "compressed_air_min_psi": {
+      "type": "integer"
+    },
+    "noise_level_db": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}

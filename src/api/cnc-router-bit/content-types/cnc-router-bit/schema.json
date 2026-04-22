@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cnc_router_bits",
+  "info": {
+    "singularName": "cnc-router-bit",
+    "pluralName": "cnc-router-bits",
+    "displayName": "CNC Router Bit",
+    "description": "CNC router bits and end mills with geometry, coating, and material specs"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
+      "type": "text"
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "diameter_mm": {
+      "type": "decimal",
+      "required": true
+    },
+    "shank_diameter_mm": {
+      "type": "decimal"
+    },
+    "flutes": {
+      "type": "integer"
+    },
+    "cut_direction": {
+      "type": "enumeration",
+      "enum": ["Upcut", "Downcut", "Compression", "Straight"]
+    },
+    "bit_type": {
+      "type": "enumeration",
+      "enum": ["Spiral", "Ball Nose", "V-Bit", "Surfacing", "Keyhole", "Dado", "Mortising", "Tapered"]
+    },
+    "geometry": {
+      "type": "enumeration",
+      "enum": ["Single Flute", "Double Flute", "O-Flute", "Roughing", "Finishing"]
+    },
+    "bit_material": {
+      "type": "enumeration",
+      "enum": ["Carbide", "HSS", "Cobalt", "Diamond", "Cermet"]
+    },
+    "coating": {
+      "type": "enumeration",
+      "enum": ["Uncoated", "AlTiN", "TiN", "ZrN", "TiAlN", "DLC"]
+    },
+    "cutting_length_mm": {
+      "type": "decimal"
+    },
+    "overall_length_mm": {
+      "type": "decimal"
+    },
+    "max_rpm": {
+      "type": "integer"
+    },
+    "product_info": {
+      "type": "component",
+      "component": "shared.product-info",
+      "repeatable": false
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

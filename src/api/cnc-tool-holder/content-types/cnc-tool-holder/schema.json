@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cnc_tool_holders",
+  "info": {
+    "singularName": "cnc-tool-holder",
+    "pluralName": "cnc-tool-holders",
+    "displayName": "CNC Tool Holder",
+    "description": "CNC tool holders, collet chucks, and taper adapters"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
+      "type": "text"
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "holder_type": {
+      "type": "enumeration",
+      "enum": ["ER Collet Chuck", "HSK", "BT", "CAT", "R8", "Shrink Fit", "Hydraulic", "Milling Chuck"]
+    },
+    "taper_standard": {
+      "type": "enumeration",
+      "enum": ["ISO", "BT", "HSK", "CAT", "R8", "Custom"]
+    },
+    "taper_size": {
+      "type": "string"
+    },
+    "collet_range_min_mm": {
+      "type": "decimal"
+    },
+    "collet_range_max_mm": {
+      "type": "decimal"
+    },
+    "gauge_length_mm": {
+      "type": "decimal"
+    },
+    "max_rpm": {
+      "type": "integer"
+    },
+    "balance_grade": {
+      "type": "string"
+    },
+    "product_info": {
+      "type": "component",
+      "component": "shared.product-info",
+      "repeatable": false
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

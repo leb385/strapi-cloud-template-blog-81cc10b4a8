@@ -1,0 +1,75 @@
+{
+  "kind": "collectionType",
+  "collectionName": "vinyl_cutters",
+  "info": {
+    "singularName": "vinyl-cutter",
+    "pluralName": "vinyl-cutters",
+    "displayName": "Vinyl Cutter",
+    "description": "Vinyl and media cutting plotters"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
+      "type": "text"
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "max_cutting_force_g": {
+      "type": "integer"
+    },
+    "max_cutting_width_mm": {
+      "type": "integer"
+    },
+    "max_media_thickness_mm": {
+      "type": "decimal"
+    },
+    "max_cutting_speed_mm_per_s": {
+      "type": "integer"
+    },
+    "blade_offset_mm": {
+      "type": "decimal"
+    },
+    "print_and_cut": {
+      "type": "boolean",
+      "default": false
+    },
+    "machine_common": {
+      "type": "component",
+      "component": "shared.machine-common",
+      "repeatable": false
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::vinyl-cutter.vinyl-cutter",
+      "inversedBy": "children"
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::vinyl-cutter.vinyl-cutter",
+      "mappedBy": "parent"
+    }
+  }
+}

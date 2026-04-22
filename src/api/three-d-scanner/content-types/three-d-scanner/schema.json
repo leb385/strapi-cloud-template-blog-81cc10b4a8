@@ -1,0 +1,82 @@
+{
+  "kind": "collectionType",
+  "collectionName": "three_d_scanners",
+  "info": {
+    "singularName": "three-d-scanner",
+    "pluralName": "three-d-scanners",
+    "displayName": "3D Scanner",
+    "description": "3D scanning devices (structured light, laser, photogrammetry, CT)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
+      "type": "text"
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "scan_method": {
+      "type": "enumeration",
+      "enum": ["Structured Light", "Laser", "Photogrammetry", "CT", "Touch Probe"]
+    },
+    "scan_volume": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "accuracy_mm": {
+      "type": "decimal"
+    },
+    "point_accuracy_mm": {
+      "type": "decimal"
+    },
+    "output_formats": {
+      "type": "json"
+    },
+    "color_capture": {
+      "type": "boolean",
+      "default": false
+    },
+    "texture_capture": {
+      "type": "boolean",
+      "default": false
+    },
+    "machine_common": {
+      "type": "component",
+      "component": "shared.machine-common",
+      "repeatable": false
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::three-d-scanner.three-d-scanner",
+      "inversedBy": "children"
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::three-d-scanner.three-d-scanner",
+      "mappedBy": "parent"
+    }
+  }
+}

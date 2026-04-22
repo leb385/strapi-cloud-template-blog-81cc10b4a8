@@ -1,0 +1,102 @@
+{
+  "kind": "collectionType",
+  "collectionName": "laser_cutters",
+  "info": {
+    "singularName": "laser-cutter",
+    "pluralName": "laser-cutters",
+    "displayName": "Laser Cutter",
+    "description": "Laser cutting and engraving machines (CO2, Fiber, Diode, UV, MOPA)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
+      "type": "text"
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "laser_type": {
+      "type": "enumeration",
+      "enum": ["CO2", "Fiber", "Diode", "UV", "MOPA"]
+    },
+    "wavelength_nm": {
+      "type": "integer"
+    },
+    "power_w": {
+      "type": "integer"
+    },
+    "work_area": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "max_speed_mm_per_min": {
+      "type": "integer"
+    },
+    "air_assist": {
+      "type": "boolean",
+      "default": false
+    },
+    "rotary_attachment": {
+      "type": "boolean",
+      "default": false
+    },
+    "enclosure": {
+      "type": "boolean",
+      "default": false
+    },
+    "pass_through": {
+      "type": "boolean",
+      "default": false
+    },
+    "autofocus": {
+      "type": "boolean",
+      "default": false
+    },
+    "camera": {
+      "type": "boolean",
+      "default": false
+    },
+    "chiller_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "machine_common": {
+      "type": "component",
+      "component": "shared.machine-common",
+      "repeatable": false
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::laser-cutter.laser-cutter",
+      "inversedBy": "children"
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::laser-cutter.laser-cutter",
+      "mappedBy": "parent"
+    }
+  }
+}

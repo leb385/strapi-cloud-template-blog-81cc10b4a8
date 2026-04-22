@@ -459,6 +459,73 @@ export interface ApiAboutAbout extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiBaseMaterialBaseMaterial
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'base_materials';
+  info: {
+    description: 'Fundamental material science data (aluminum, ABS, steel, copper, wood, etc.) with physical and mechanical properties';
+    displayName: 'Base Material';
+    pluralName: 'base-materials';
+    singularName: 'base-material';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    chemical_resistance: Schema.Attribute.Text;
+    common_grades: Schema.Attribute.JSON;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    density_kg_per_m3: Schema.Attribute.Decimal;
+    description: Schema.Attribute.Text;
+    electrical_conductivity: Schema.Attribute.Enumeration<
+      ['Conductor', 'Semiconductor', 'Insulator']
+    >;
+    elongation_percent: Schema.Attribute.Decimal;
+    flammability_rating: Schema.Attribute.String;
+    glass_transition_temp_c: Schema.Attribute.Integer;
+    hardness_hb: Schema.Attribute.Decimal;
+    hardness_hrc: Schema.Attribute.Decimal;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::base-material.base-material'
+    > &
+      Schema.Attribute.Private;
+    material_family: Schema.Attribute.Enumeration<
+      [
+        'Metal',
+        'Polymer',
+        'Wood',
+        'Ceramic',
+        'Glass',
+        'Composite',
+        'Natural Fiber',
+        'Elastomer',
+        'Foam',
+        'Other',
+      ]
+    >;
+    max_service_temp_c: Schema.Attribute.Integer;
+    melting_point_c: Schema.Attribute.Integer;
+    msds_sheet: Schema.Attribute.Media<'files' | 'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    notes: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    specific_gravity: Schema.Attribute.Decimal;
+    tensile_strength_mpa: Schema.Attribute.Decimal;
+    thermal_conductivity_w_per_mk: Schema.Attribute.Decimal;
+    thermal_expansion_um_per_mk: Schema.Attribute.Decimal;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    yield_strength_mpa: Schema.Attribute.Decimal;
+  };
+}
+
 export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
@@ -485,6 +552,185 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCncRouterBitCncRouterBit
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'cnc_router_bits';
+  info: {
+    description: 'CNC router bits and end mills with geometry, coating, and material specs';
+    displayName: 'CNC Router Bit';
+    pluralName: 'cnc-router-bits';
+    singularName: 'cnc-router-bit';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    bit_material: Schema.Attribute.Enumeration<
+      ['Carbide', 'HSS', 'Cobalt', 'Diamond', 'Cermet']
+    >;
+    bit_type: Schema.Attribute.Enumeration<
+      [
+        'Spiral',
+        'Ball Nose',
+        'V-Bit',
+        'Surfacing',
+        'Keyhole',
+        'Dado',
+        'Mortising',
+        'Tapered',
+      ]
+    >;
+    coating: Schema.Attribute.Enumeration<
+      ['Uncoated', 'AlTiN', 'TiN', 'ZrN', 'TiAlN', 'DLC']
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    cut_direction: Schema.Attribute.Enumeration<
+      ['Upcut', 'Downcut', 'Compression', 'Straight']
+    >;
+    cutting_length_mm: Schema.Attribute.Decimal;
+    description: Schema.Attribute.Text;
+    diameter_mm: Schema.Attribute.Decimal & Schema.Attribute.Required;
+    flutes: Schema.Attribute.Integer;
+    geometry: Schema.Attribute.Enumeration<
+      ['Single Flute', 'Double Flute', 'O-Flute', 'Roughing', 'Finishing']
+    >;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::cnc-router-bit.cnc-router-bit'
+    > &
+      Schema.Attribute.Private;
+    manufacturer: Schema.Attribute.String;
+    max_rpm: Schema.Attribute.Integer;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    overall_length_mm: Schema.Attribute.Decimal;
+    product_info: Schema.Attribute.Component<'shared.product-info', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    shank_diameter_mm: Schema.Attribute.Decimal;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCncRouterCncRouter extends Struct.CollectionTypeSchema {
+  collectionName: 'cnc_routers';
+  info: {
+    description: 'CNC routing and milling machines';
+    displayName: 'CNC Router';
+    pluralName: 'cnc-routers';
+    singularName: 'cnc-router';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    atc_positions: Schema.Attribute.Integer;
+    automatic_tool_changer: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::cnc-router.cnc-router'
+    >;
+    controller: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    flood_coolant: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::cnc-router.cnc-router'
+    > &
+      Schema.Attribute.Private;
+    machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
+    manufacturer: Schema.Attribute.String;
+    max_rpm: Schema.Attribute.Integer;
+    min_rpm: Schema.Attribute.Integer;
+    mist_coolant: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    model: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::cnc-router.cnc-router'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    spindle_power_w: Schema.Attribute.Integer;
+    spindle_type: Schema.Attribute.Enumeration<
+      ['Trim Router', 'Brushless', 'Water-Cooled Spindle', 'Air-Cooled Spindle']
+    >;
+    supported_collets: Schema.Attribute.JSON;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    work_area: Schema.Attribute.Component<'shared.dimensions', false>;
+    z_travel_mm: Schema.Attribute.Decimal;
+  };
+}
+
+export interface ApiCncToolHolderCncToolHolder
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'cnc_tool_holders';
+  info: {
+    description: 'CNC tool holders, collet chucks, and taper adapters';
+    displayName: 'CNC Tool Holder';
+    pluralName: 'cnc-tool-holders';
+    singularName: 'cnc-tool-holder';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    balance_grade: Schema.Attribute.String;
+    collet_range_max_mm: Schema.Attribute.Decimal;
+    collet_range_min_mm: Schema.Attribute.Decimal;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    gauge_length_mm: Schema.Attribute.Decimal;
+    holder_type: Schema.Attribute.Enumeration<
+      [
+        'ER Collet Chuck',
+        'HSK',
+        'BT',
+        'CAT',
+        'R8',
+        'Shrink Fit',
+        'Hydraulic',
+        'Milling Chuck',
+      ]
+    >;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::cnc-tool-holder.cnc-tool-holder'
+    > &
+      Schema.Attribute.Private;
+    manufacturer: Schema.Attribute.String;
+    max_rpm: Schema.Attribute.Integer;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    product_info: Schema.Attribute.Component<'shared.product-info', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    taper_size: Schema.Attribute.String;
+    taper_standard: Schema.Attribute.Enumeration<
+      ['ISO', 'BT', 'HSK', 'CAT', 'R8', 'Custom']
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -521,6 +767,67 @@ export interface ApiCompanyCompany extends Struct.CollectionTypeSchema {
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     Website: Schema.Attribute.String;
+  };
+}
+
+export interface ApiFdmPrinterFdmPrinter extends Struct.CollectionTypeSchema {
+  collectionName: 'fdm_printers';
+  info: {
+    description: 'Fused deposition modeling (FFF/FDM) 3D printers';
+    displayName: 'FDM Printer';
+    pluralName: 'fdm-printers';
+    singularName: 'fdm-printer';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    auto_bed_leveling: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    build_volume: Schema.Attribute.Component<'shared.dimensions', false>;
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::fdm-printer.fdm-printer'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    enclosure: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    extruder_count: Schema.Attribute.Integer;
+    extruder_type: Schema.Attribute.Enumeration<
+      ['Direct Drive', 'Bowden', 'Dual', 'Multi-Material']
+    >;
+    filament_diameter_mm: Schema.Attribute.Enumeration<
+      ['dia_1_75', 'dia_2_85']
+    >;
+    heated_bed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    images: Schema.Attribute.Media<'images', true>;
+    layer_height_max_mm: Schema.Attribute.Decimal;
+    layer_height_min_mm: Schema.Attribute.Decimal;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::fdm-printer.fdm-printer'
+    > &
+      Schema.Attribute.Private;
+    machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
+    manufacturer: Schema.Attribute.String;
+    max_bed_temp_c: Schema.Attribute.Integer;
+    max_nozzle_temp_c: Schema.Attribute.Integer;
+    max_print_speed_mm_per_s: Schema.Attribute.Integer;
+    model: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    nozzle_diameter_mm: Schema.Attribute.Decimal;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::fdm-printer.fdm-printer'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -611,6 +918,65 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiLaserCutterLaserCutter extends Struct.CollectionTypeSchema {
+  collectionName: 'laser_cutters';
+  info: {
+    description: 'Laser cutting and engraving machines (CO2, Fiber, Diode, UV, MOPA)';
+    displayName: 'Laser Cutter';
+    pluralName: 'laser-cutters';
+    singularName: 'laser-cutter';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    air_assist: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    autofocus: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    camera: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::laser-cutter.laser-cutter'
+    >;
+    chiller_required: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    enclosure: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    images: Schema.Attribute.Media<'images', true>;
+    laser_type: Schema.Attribute.Enumeration<
+      ['CO2', 'Fiber', 'Diode', 'UV', 'MOPA']
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::laser-cutter.laser-cutter'
+    > &
+      Schema.Attribute.Private;
+    machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
+    manufacturer: Schema.Attribute.String;
+    max_speed_mm_per_min: Schema.Attribute.Integer;
+    model: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::laser-cutter.laser-cutter'
+    >;
+    pass_through: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    power_w: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    rotary_attachment: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    wavelength_nm: Schema.Attribute.Integer;
+    work_area: Schema.Attribute.Component<'shared.dimensions', false>;
   };
 }
 
@@ -820,6 +1186,163 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     visibility: Schema.Attribute.Enumeration<['Public', 'Private']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'Public'>;
+  };
+}
+
+export interface ApiResinPrinterResinPrinter
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'resin_printers';
+  info: {
+    description: 'Photopolymer resin 3D printers (MSLA, DLP, SLA)';
+    displayName: 'Resin Printer';
+    pluralName: 'resin-printers';
+    singularName: 'resin-printer';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    build_volume: Schema.Attribute.Component<'shared.dimensions', false>;
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::resin-printer.resin-printer'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    fep_film: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    images: Schema.Attribute.Media<'images', true>;
+    light_source: Schema.Attribute.Enumeration<['LCD', 'Laser', 'Projector']>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::resin-printer.resin-printer'
+    > &
+      Schema.Attribute.Private;
+    machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
+    manufacturer: Schema.Attribute.String;
+    max_lift_speed_mm_per_min: Schema.Attribute.Integer;
+    model: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::resin-printer.resin-printer'
+    >;
+    print_technology: Schema.Attribute.Enumeration<
+      ['MSLA', 'DLP', 'SLA', 'MLSA']
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    uv_wavelength_nm: Schema.Attribute.Integer;
+    xy_resolution_um: Schema.Attribute.Integer;
+    z_resolution_um: Schema.Attribute.Integer;
+  };
+}
+
+export interface ApiThreeDScannerThreeDScanner
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'three_d_scanners';
+  info: {
+    description: '3D scanning devices (structured light, laser, photogrammetry, CT)';
+    displayName: '3D Scanner';
+    pluralName: 'three-d-scanners';
+    singularName: 'three-d-scanner';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    accuracy_mm: Schema.Attribute.Decimal;
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::three-d-scanner.three-d-scanner'
+    >;
+    color_capture: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::three-d-scanner.three-d-scanner'
+    > &
+      Schema.Attribute.Private;
+    machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
+    manufacturer: Schema.Attribute.String;
+    model: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    output_formats: Schema.Attribute.JSON;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::three-d-scanner.three-d-scanner'
+    >;
+    point_accuracy_mm: Schema.Attribute.Decimal;
+    publishedAt: Schema.Attribute.DateTime;
+    scan_method: Schema.Attribute.Enumeration<
+      ['Structured Light', 'Laser', 'Photogrammetry', 'CT', 'Touch Probe']
+    >;
+    scan_volume: Schema.Attribute.Component<'shared.dimensions', false>;
+    slug: Schema.Attribute.UID<'name'>;
+    texture_capture: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiVinylCutterVinylCutter extends Struct.CollectionTypeSchema {
+  collectionName: 'vinyl_cutters';
+  info: {
+    description: 'Vinyl and media cutting plotters';
+    displayName: 'Vinyl Cutter';
+    pluralName: 'vinyl-cutters';
+    singularName: 'vinyl-cutter';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    blade_offset_mm: Schema.Attribute.Decimal;
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::vinyl-cutter.vinyl-cutter'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::vinyl-cutter.vinyl-cutter'
+    > &
+      Schema.Attribute.Private;
+    machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
+    manufacturer: Schema.Attribute.String;
+    max_cutting_force_g: Schema.Attribute.Integer;
+    max_cutting_speed_mm_per_s: Schema.Attribute.Integer;
+    max_cutting_width_mm: Schema.Attribute.Integer;
+    max_media_thickness_mm: Schema.Attribute.Decimal;
+    model: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::vinyl-cutter.vinyl-cutter'
+    >;
+    print_and_cut: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1309,14 +1832,23 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::about.about': ApiAboutAbout;
+      'api::base-material.base-material': ApiBaseMaterialBaseMaterial;
       'api::category.category': ApiCategoryCategory;
+      'api::cnc-router-bit.cnc-router-bit': ApiCncRouterBitCncRouterBit;
+      'api::cnc-router.cnc-router': ApiCncRouterCncRouter;
+      'api::cnc-tool-holder.cnc-tool-holder': ApiCncToolHolderCncToolHolder;
       'api::company.company': ApiCompanyCompany;
+      'api::fdm-printer.fdm-printer': ApiFdmPrinterFdmPrinter;
       'api::filament.filament': ApiFilamentFilament;
       'api::global.global': ApiGlobalGlobal;
+      'api::laser-cutter.laser-cutter': ApiLaserCutterLaserCutter;
       'api::machine-type.machine-type': ApiMachineTypeMachineType;
       'api::material-item.material-item': ApiMaterialItemMaterialItem;
       'api::material.material': ApiMaterialMaterial;
       'api::project.project': ApiProjectProject;
+      'api::resin-printer.resin-printer': ApiResinPrinterResinPrinter;
+      'api::three-d-scanner.three-d-scanner': ApiThreeDScannerThreeDScanner;
+      'api::vinyl-cutter.vinyl-cutter': ApiVinylCutterVinylCutter;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

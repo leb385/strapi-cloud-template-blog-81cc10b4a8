@@ -16,8 +16,17 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - `global` — Single type global site settings
 - `project` — Maker/fabrication projects with difficulty, steps, materials, design files, visibility (Public/Private), added_by user relation, categories
 - `filament` — 3D printing filaments with material type, temps, product info
-- `machine-type` — Machines with parent/child hierarchy, manufacturer, model, build/footprint dimensions, features list
-- `material` — Raw/sheet stock materials (plywood, acrylic, etc.) with variants and machine compatibility
+- `machine-type` — Generic machine reference (kept for backward compatibility; links from projects/materials)
+- `laser-cutter` — Laser machines (CO2/Fiber/Diode/UV/MOPA) with power, wavelength, work area, air assist, rotary, autofocus, etc.
+- `cnc-router` — CNC routing machines with spindle type/power, RPM, work area, Z travel, ATC, coolant, collets
+- `fdm-printer` — FDM/FFF 3D printers with build volume, nozzle temp, bed temp, extruder type, layer heights, ABL
+- `resin-printer` — Resin 3D printers (MSLA/DLP/SLA) with build volume, XY/Z resolution, UV wavelength, light source
+- `three-d-scanner` — 3D scanners with scan method, scan volume, accuracy, output formats, color/texture capture
+- `vinyl-cutter` — Vinyl plotters with cutting force, width, media thickness, speed, print-and-cut
+- `cnc-router-bit` — CNC router bits with diameter, shank, flutes, cut direction, bit type, geometry, material, coating
+- `cnc-tool-holder` — CNC tool holders with holder type, taper standard, collet range, gauge length, max RPM, balance grade
+- `base-material` — Raw material science data (aluminum, ABS, steel, copper, wood, etc.) with density, tensile/yield strength, hardness, thermal/electrical properties, MSDS sheets
+- `material` — Sheet stock / cut material inventory (plywood, acrylic, etc.) with variants and machine compatibility
 - `material-item` — Pre-made/pre-cut items (business card blanks, etc.) linked to a base material
 - `company` — Company entries
 - `plugin::users-permissions.user` — Extended with display_name, avatar (image), about (text)
@@ -37,6 +46,7 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - `shared/tutorial-sub-step` — Sub-step title, instructions, media
 - `shared/design-file` — File attachment, format (SVG/DXF/AI/EPS/PDF/STL/G-Code), software, notes
 - `shared/machine-feature` — Single feature name string (repeatable on machine-type)
+- `shared/machine-common` — Universal machine specs: footprint (dimensions), weight, connectivity (JSON array), electrical (voltage/amperage/phase), dust collection (required + CFM), compressed air (required + PSI), noise level
 
 ## Project Structure
 - `src/api/` - All collection types (controller/routes/services/schema per collection)
@@ -64,3 +74,6 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - better-sqlite3 native module must be rebuilt if Node.js version changes (`npm rebuild better-sqlite3`)
 - Enum values in Strapi v5 must start with a letter (e.g. "3D Printer" is invalid — use "FDM Printer")
 - Machine Type uses a self-referential manyToOne/oneToMany for parent/child subtype hierarchy
+- All specialized machine collections (laser-cutter, cnc-router, fdm-printer, resin-printer, three-d-scanner, vinyl-cutter) also use self-referential parent/child relations
+- FDM printer filament diameter enum uses "dia_1_75" and "dia_2_85" (Strapi v5 enum values must start with a letter)
+- `three-d-scanner` folder name avoids leading digit; singularName is `three-d-scanner`, displayName is "3D Scanner"

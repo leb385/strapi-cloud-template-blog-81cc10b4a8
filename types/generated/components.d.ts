@@ -45,6 +45,32 @@ export interface SharedDimensions extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedMachineCommon extends Struct.ComponentSchema {
+  collectionName: 'components_shared_machine_commons';
+  info: {
+    description: 'Universal machine specifications shared across all machine types';
+    displayName: 'Machine Common';
+    icon: 'cog';
+  };
+  attributes: {
+    amperage_a: Schema.Attribute.Decimal;
+    compressed_air_min_psi: Schema.Attribute.Integer;
+    compressed_air_required: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    connectivity: Schema.Attribute.JSON;
+    dust_collection_cfm: Schema.Attribute.Decimal;
+    dust_collection_required: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    electrical_phase: Schema.Attribute.Enumeration<
+      ['Single Phase', 'Three Phase']
+    >;
+    machine_footprint: Schema.Attribute.Component<'shared.dimensions', false>;
+    noise_level_db: Schema.Attribute.Integer;
+    voltage_v: Schema.Attribute.Integer;
+    weight_kg: Schema.Attribute.Decimal;
+  };
+}
+
 export interface SharedMachineFeature extends Struct.ComponentSchema {
   collectionName: 'components_shared_machine_features';
   info: {
@@ -208,6 +234,7 @@ declare module '@strapi/strapi' {
       'shared.card': SharedCard;
       'shared.design-file': SharedDesignFile;
       'shared.dimensions': SharedDimensions;
+      'shared.machine-common': SharedMachineCommon;
       'shared.machine-feature': SharedMachineFeature;
       'shared.material-quantity': SharedMaterialQuantity;
       'shared.material-variant': SharedMaterialVariant;
