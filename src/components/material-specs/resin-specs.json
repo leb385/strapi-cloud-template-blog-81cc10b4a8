@@ -7,6 +7,9 @@
   },
   "options": {},
   "attributes": {
+    "volume_ml": {
+      "type": "integer"
+    },
     "resin_type": {
       "type": "enumeration",
       "enum": ["Epoxy", "Polyurethane", "Polyester", "UV Resin", "Silicone", "Other"]

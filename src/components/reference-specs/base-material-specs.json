@@ -1,0 +1,65 @@
+{
+  "collectionName": "components_reference_specs_base_material_specs",
+  "info": {
+    "displayName": "Base Material Specs",
+    "icon": "atom",
+    "description": "Material science data: physical, mechanical, and thermal properties"
+  },
+  "options": {},
+  "attributes": {
+    "material_family": {
+      "type": "enumeration",
+      "enum": ["Metal", "Polymer", "Wood", "Ceramic", "Glass", "Composite", "Natural Fiber", "Elastomer", "Foam", "Other"]
+    },
+    "common_grades": {
+      "type": "json"
+    },
+    "density_kg_per_m3": {
+      "type": "decimal"
+    },
+    "specific_gravity": {
+      "type": "decimal"
+    },
+    "tensile_strength_mpa": {
+      "type": "decimal"
+    },
+    "yield_strength_mpa": {
+      "type": "decimal"
+    },
+    "elongation_percent": {
+      "type": "decimal"
+    },
+    "hardness_hrc": {
+      "type": "decimal"
+    },
+    "hardness_hb": {
+      "type": "decimal"
+    },
+    "thermal_conductivity_w_per_mk": {
+      "type": "decimal"
+    },
+    "thermal_expansion_um_per_mk": {
+      "type": "decimal"
+    },
+    "melting_point_c": {
+      "type": "integer"
+    },
+    "glass_transition_temp_c": {
+      "type": "integer"
+    },
+    "max_service_temp_c": {
+      "type": "integer"
+    },
+    "electrical_conductivity": {
+      "type": "enumeration",
+      "enum": ["Conductor", "Semiconductor", "Insulator"]
+    },
+    "flammability_rating": {
+      "type": "string"
+    },
+    "chemical_resistance": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "references",
+  "info": {
+    "singularName": "reference",
+    "pluralName": "references",
+    "displayName": "Reference",
+    "description": "Reference entries for CNC tooling, base materials, and other technical specifications used across the platform"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
+    },
+    "reference_category": {
+      "type": "enumeration",
+      "enum": ["CNC Router Bit", "CNC Tool Holder", "Base Material", "Other"]
+    },
+    "specs": {
+      "type": "dynamiczone",
+      "components": [
+        "reference-specs.cnc-router-bit-specs",
+        "reference-specs.cnc-tool-holder-specs",
+        "reference-specs.base-material-specs"
+      ]
+    },
+    "purchaseable": {
+      "type": "component",
+      "component": "shared.purchaseable",
+      "repeatable": false
+    },
+    "msds_sheet": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["files", "images"]
+    },
+    "notes": {
+      "type": "text"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

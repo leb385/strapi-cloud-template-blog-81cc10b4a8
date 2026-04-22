@@ -7,6 +7,15 @@
   },
   "options": {},
   "attributes": {
+    "thickness_mm": {
+      "type": "decimal"
+    },
+    "sheet_width_mm": {
+      "type": "integer"
+    },
+    "sheet_length_mm": {
+      "type": "integer"
+    },
     "panel_type": {
       "type": "enumeration",
       "enum": ["Plywood", "MDF", "OSB", "HDF", "Particleboard", "Hardboard", "Bamboo", "Other"]

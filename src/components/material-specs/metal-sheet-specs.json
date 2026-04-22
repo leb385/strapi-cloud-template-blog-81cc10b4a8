@@ -7,6 +7,15 @@
   },
   "options": {},
   "attributes": {
+    "thickness_mm": {
+      "type": "decimal"
+    },
+    "sheet_width_mm": {
+      "type": "integer"
+    },
+    "sheet_length_mm": {
+      "type": "integer"
+    },
     "metal_type": {
       "type": "enumeration",
       "enum": ["Aluminum", "Steel", "Stainless Steel", "Copper", "Brass", "Bronze", "Titanium", "Other"]

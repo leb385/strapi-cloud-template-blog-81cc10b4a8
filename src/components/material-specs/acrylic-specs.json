@@ -7,6 +7,15 @@
   },
   "options": {},
   "attributes": {
+    "thickness_mm": {
+      "type": "decimal"
+    },
+    "sheet_width_mm": {
+      "type": "integer"
+    },
+    "sheet_length_mm": {
+      "type": "integer"
+    },
     "plastic_type": {
       "type": "enumeration",
       "enum": ["Acrylic", "Polycarbonate", "PETG", "PVC", "HDPE", "LDPE", "Polypropylene", "Styrene", "Other"]

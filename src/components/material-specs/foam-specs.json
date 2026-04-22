@@ -7,6 +7,15 @@
   },
   "options": {},
   "attributes": {
+    "thickness_mm": {
+      "type": "decimal"
+    },
+    "sheet_width_mm": {
+      "type": "integer"
+    },
+    "sheet_length_mm": {
+      "type": "integer"
+    },
     "foam_type": {
       "type": "enumeration",
       "enum": ["EVA", "Polyurethane", "Polystyrene", "Neoprene", "Memory Foam", "Foam Rubber", "Polyethylene", "Other"]

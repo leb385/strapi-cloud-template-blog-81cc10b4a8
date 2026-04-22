@@ -1,0 +1,50 @@
+{
+  "collectionName": "components_reference_specs_cnc_router_bit_specs",
+  "info": {
+    "displayName": "CNC Router Bit Specs",
+    "icon": "drill",
+    "description": "Technical specs for CNC router bits and end mills"
+  },
+  "options": {},
+  "attributes": {
+    "diameter_mm": {
+      "type": "decimal"
+    },
+    "shank_diameter_mm": {
+      "type": "decimal"
+    },
+    "flutes": {
+      "type": "integer"
+    },
+    "cut_direction": {
+      "type": "enumeration",
+      "enum": ["Upcut", "Downcut", "Compression", "Straight"]
+    },
+    "bit_type": {
+      "type": "enumeration",
+      "enum": ["Spiral", "Ball Nose", "V-Bit", "Surfacing", "Keyhole", "Dado", "Mortising", "Tapered"]
+    },
+    "geometry": {
+      "type": "enumeration",
+      "enum": ["Single Flute", "Double Flute", "O-Flute", "Roughing", "Finishing"]
+    },
+    "bit_material": {
+      "type": "enumeration",
+      "enum": ["Carbide", "HSS", "Cobalt", "Diamond", "Cermet"]
+    },
+    "coating": {
+      "type": "enumeration",
+      "enum": ["Uncoated", "AlTiN", "TiN", "ZrN", "TiAlN", "DLC"]
+    },
+    "cutting_length_mm": {
+      "type": "decimal"
+    },
+    "overall_length_mm": {
+      "type": "decimal"
+    },
+    "max_rpm": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}

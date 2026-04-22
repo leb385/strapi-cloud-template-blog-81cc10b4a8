@@ -7,6 +7,12 @@
   },
   "options": {},
   "attributes": {
+    "width_mm": {
+      "type": "integer"
+    },
+    "length_m": {
+      "type": "decimal"
+    },
     "fabric_type": {
       "type": "enumeration",
       "enum": ["Natural", "Synthetic", "Blended", "Non-Woven"]
@@ -20,9 +26,6 @@
     },
     "weight_gsm": {
       "type": "decimal"
-    },
-    "width_mm": {
-      "type": "integer"
     },
     "stretch": {
       "type": "enumeration",

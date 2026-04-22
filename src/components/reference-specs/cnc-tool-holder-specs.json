@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_reference_specs_cnc_tool_holder_specs",
+  "info": {
+    "displayName": "CNC Tool Holder Specs",
+    "icon": "code",
+    "description": "Technical specs for CNC tool holders and collet chucks"
+  },
+  "options": {},
+  "attributes": {
+    "holder_type": {
+      "type": "enumeration",
+      "enum": ["ER Collet Chuck", "HSK", "BT", "CAT", "R8", "Shrink Fit", "Hydraulic", "Milling Chuck"]
+    },
+    "taper_standard": {
+      "type": "enumeration",
+      "enum": ["ISO", "BT", "HSK", "CAT", "R8", "Custom"]
+    },
+    "taper_size": {
+      "type": "string"
+    },
+    "collet_range_min_mm": {
+      "type": "decimal"
+    },
+    "collet_range_max_mm": {
+      "type": "decimal"
+    },
+    "gauge_length_mm": {
+      "type": "decimal"
+    },
+    "max_rpm": {
+      "type": "integer"
+    },
+    "balance_grade": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

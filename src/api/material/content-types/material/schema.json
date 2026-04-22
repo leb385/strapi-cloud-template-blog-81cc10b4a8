@@ -42,21 +42,23 @@
     "color_hex": {
       "type": "string"
     },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::material.material",
+      "inversedBy": "children"
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::material.material",
+      "mappedBy": "parent"
+    },
     "compatible_machines": {
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::machine.machine",
       "inversedBy": "compatible_materials"
-    },
-    "dimensions": {
-      "type": "component",
-      "component": "shared.dimensions",
-      "repeatable": false
-    },
-    "variants": {
-      "type": "component",
-      "component": "shared.material-variant",
-      "repeatable": true
     },
     "purchaseable": {
       "type": "component",

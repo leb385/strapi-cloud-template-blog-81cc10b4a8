@@ -256,6 +256,9 @@ export interface MaterialSpecsAcrylicSpecs extends Struct.ComponentSchema {
         'Other',
       ]
     >;
+    sheet_length_mm: Schema.Attribute.Integer;
+    sheet_width_mm: Schema.Attribute.Integer;
+    thickness_mm: Schema.Attribute.Decimal;
     uv_resistant: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
   };
 }
@@ -274,6 +277,7 @@ export interface MaterialSpecsFabricSpecs extends Struct.ComponentSchema {
     fiber_content: Schema.Attribute.String;
     fire_retardant: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
+    length_m: Schema.Attribute.Decimal;
     stretch: Schema.Attribute.Enumeration<['None', 'Two-Way', 'Four-Way']>;
     thread_count: Schema.Attribute.Integer;
     waterproof: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
@@ -349,6 +353,9 @@ export interface MaterialSpecsFoamSpecs extends Struct.ComponentSchema {
     >;
     ild_hardness: Schema.Attribute.Integer;
     max_service_temp_c: Schema.Attribute.Integer;
+    sheet_length_mm: Schema.Attribute.Integer;
+    sheet_width_mm: Schema.Attribute.Integer;
+    thickness_mm: Schema.Attribute.Decimal;
   };
 }
 
@@ -368,6 +375,8 @@ export interface MaterialSpecsLeatherSpecs extends Struct.ComponentSchema {
     >;
     max_thickness_mm: Schema.Attribute.Decimal;
     min_thickness_mm: Schema.Attribute.Decimal;
+    sheet_length_mm: Schema.Attribute.Integer;
+    sheet_width_mm: Schema.Attribute.Integer;
     tanning_method: Schema.Attribute.Enumeration<
       ['Vegetable', 'Chrome', 'Combination', 'Synthetic', 'Other']
     >;
@@ -398,6 +407,8 @@ export interface MaterialSpecsMetalSheetSpecs extends Struct.ComponentSchema {
         'Other',
       ]
     >;
+    sheet_length_mm: Schema.Attribute.Integer;
+    sheet_width_mm: Schema.Attribute.Integer;
     surface_finish: Schema.Attribute.Enumeration<
       [
         'Mill',
@@ -410,6 +421,7 @@ export interface MaterialSpecsMetalSheetSpecs extends Struct.ComponentSchema {
       ]
     >;
     temper: Schema.Attribute.String;
+    thickness_mm: Schema.Attribute.Decimal;
     weldable: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
@@ -443,9 +455,12 @@ export interface MaterialSpecsPlywoodSpecs extends Struct.ComponentSchema {
         'Other',
       ]
     >;
+    sheet_length_mm: Schema.Attribute.Integer;
+    sheet_width_mm: Schema.Attribute.Integer;
     surface_finish: Schema.Attribute.Enumeration<
       ['Sanded', 'Unsanded', 'Prefinished', 'Melamine', 'Laminate', 'None']
     >;
+    thickness_mm: Schema.Attribute.Decimal;
     tongue_and_groove: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     wood_species: Schema.Attribute.String;
@@ -474,6 +489,126 @@ export interface MaterialSpecsResinSpecs extends Struct.ComponentSchema {
     self_leveling: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     shore_hardness: Schema.Attribute.String;
     uv_stabilized: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    volume_ml: Schema.Attribute.Integer;
+  };
+}
+
+export interface ReferenceSpecsBaseMaterialSpecs
+  extends Struct.ComponentSchema {
+  collectionName: 'components_reference_specs_base_material_specs';
+  info: {
+    description: 'Material science data: physical, mechanical, and thermal properties';
+    displayName: 'Base Material Specs';
+    icon: 'atom';
+  };
+  attributes: {
+    chemical_resistance: Schema.Attribute.Text;
+    common_grades: Schema.Attribute.JSON;
+    density_kg_per_m3: Schema.Attribute.Decimal;
+    electrical_conductivity: Schema.Attribute.Enumeration<
+      ['Conductor', 'Semiconductor', 'Insulator']
+    >;
+    elongation_percent: Schema.Attribute.Decimal;
+    flammability_rating: Schema.Attribute.String;
+    glass_transition_temp_c: Schema.Attribute.Integer;
+    hardness_hb: Schema.Attribute.Decimal;
+    hardness_hrc: Schema.Attribute.Decimal;
+    material_family: Schema.Attribute.Enumeration<
+      [
+        'Metal',
+        'Polymer',
+        'Wood',
+        'Ceramic',
+        'Glass',
+        'Composite',
+        'Natural Fiber',
+        'Elastomer',
+        'Foam',
+        'Other',
+      ]
+    >;
+    max_service_temp_c: Schema.Attribute.Integer;
+    melting_point_c: Schema.Attribute.Integer;
+    specific_gravity: Schema.Attribute.Decimal;
+    tensile_strength_mpa: Schema.Attribute.Decimal;
+    thermal_conductivity_w_per_mk: Schema.Attribute.Decimal;
+    thermal_expansion_um_per_mk: Schema.Attribute.Decimal;
+    yield_strength_mpa: Schema.Attribute.Decimal;
+  };
+}
+
+export interface ReferenceSpecsCncRouterBitSpecs
+  extends Struct.ComponentSchema {
+  collectionName: 'components_reference_specs_cnc_router_bit_specs';
+  info: {
+    description: 'Technical specs for CNC router bits and end mills';
+    displayName: 'CNC Router Bit Specs';
+    icon: 'drill';
+  };
+  attributes: {
+    bit_material: Schema.Attribute.Enumeration<
+      ['Carbide', 'HSS', 'Cobalt', 'Diamond', 'Cermet']
+    >;
+    bit_type: Schema.Attribute.Enumeration<
+      [
+        'Spiral',
+        'Ball Nose',
+        'V-Bit',
+        'Surfacing',
+        'Keyhole',
+        'Dado',
+        'Mortising',
+        'Tapered',
+      ]
+    >;
+    coating: Schema.Attribute.Enumeration<
+      ['Uncoated', 'AlTiN', 'TiN', 'ZrN', 'TiAlN', 'DLC']
+    >;
+    cut_direction: Schema.Attribute.Enumeration<
+      ['Upcut', 'Downcut', 'Compression', 'Straight']
+    >;
+    cutting_length_mm: Schema.Attribute.Decimal;
+    diameter_mm: Schema.Attribute.Decimal;
+    flutes: Schema.Attribute.Integer;
+    geometry: Schema.Attribute.Enumeration<
+      ['Single Flute', 'Double Flute', 'O-Flute', 'Roughing', 'Finishing']
+    >;
+    max_rpm: Schema.Attribute.Integer;
+    overall_length_mm: Schema.Attribute.Decimal;
+    shank_diameter_mm: Schema.Attribute.Decimal;
+  };
+}
+
+export interface ReferenceSpecsCncToolHolderSpecs
+  extends Struct.ComponentSchema {
+  collectionName: 'components_reference_specs_cnc_tool_holder_specs';
+  info: {
+    description: 'Technical specs for CNC tool holders and collet chucks';
+    displayName: 'CNC Tool Holder Specs';
+    icon: 'code';
+  };
+  attributes: {
+    balance_grade: Schema.Attribute.String;
+    collet_range_max_mm: Schema.Attribute.Decimal;
+    collet_range_min_mm: Schema.Attribute.Decimal;
+    gauge_length_mm: Schema.Attribute.Decimal;
+    holder_type: Schema.Attribute.Enumeration<
+      [
+        'ER Collet Chuck',
+        'HSK',
+        'BT',
+        'CAT',
+        'R8',
+        'Shrink Fit',
+        'Hydraulic',
+        'Milling Chuck',
+      ]
+    >;
+    max_rpm: Schema.Attribute.Integer;
+    taper_size: Schema.Attribute.String;
+    taper_standard: Schema.Attribute.Enumeration<
+      ['ISO', 'BT', 'HSK', 'CAT', 'R8', 'Custom']
+    >;
   };
 }
 
@@ -551,17 +686,6 @@ export interface SharedMachineCommon extends Struct.ComponentSchema {
   };
 }
 
-export interface SharedMachineFeature extends Struct.ComponentSchema {
-  collectionName: 'components_shared_machine_features';
-  info: {
-    displayName: 'Machine Feature';
-    icon: 'puzzle';
-  };
-  attributes: {
-    name: Schema.Attribute.String & Schema.Attribute.Required;
-  };
-}
-
 export interface SharedMaterialQuantity extends Struct.ComponentSchema {
   collectionName: 'components_shared_material_quantities';
   info: {
@@ -577,19 +701,6 @@ export interface SharedMaterialQuantity extends Struct.ComponentSchema {
       ['pcs', 'sheets', 'mm', 'cm', 'in', 'ft', 'g', 'kg', 'oz', 'lb']
     > &
       Schema.Attribute.DefaultTo<'pcs'>;
-  };
-}
-
-export interface SharedMaterialVariant extends Struct.ComponentSchema {
-  collectionName: 'components_shared_material_variants';
-  info: {
-    displayName: 'Material Variant';
-    icon: 'layer';
-  };
-  attributes: {
-    dimensions: Schema.Attribute.Component<'shared.dimensions', false>;
-    product_info: Schema.Attribute.Component<'shared.product-info', false>;
-    variant_name: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -749,13 +860,14 @@ declare module '@strapi/strapi' {
       'material-specs.metal-sheet-specs': MaterialSpecsMetalSheetSpecs;
       'material-specs.plywood-specs': MaterialSpecsPlywoodSpecs;
       'material-specs.resin-specs': MaterialSpecsResinSpecs;
+      'reference-specs.base-material-specs': ReferenceSpecsBaseMaterialSpecs;
+      'reference-specs.cnc-router-bit-specs': ReferenceSpecsCncRouterBitSpecs;
+      'reference-specs.cnc-tool-holder-specs': ReferenceSpecsCncToolHolderSpecs;
       'shared.card': SharedCard;
       'shared.design-file': SharedDesignFile;
       'shared.dimensions': SharedDimensions;
       'shared.machine-common': SharedMachineCommon;
-      'shared.machine-feature': SharedMachineFeature;
       'shared.material-quantity': SharedMaterialQuantity;
-      'shared.material-variant': SharedMaterialVariant;
       'shared.media': SharedMedia;
       'shared.product-info': SharedProductInfo;
       'shared.purchaseable': SharedPurchaseable;

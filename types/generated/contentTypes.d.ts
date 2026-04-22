@@ -836,6 +836,7 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
   };
   attributes: {
     card: Schema.Attribute.Component<'shared.card', false>;
+    children: Schema.Attribute.Relation<'oneToMany', 'api::material.material'>;
     color: Schema.Attribute.String;
     color_hex: Schema.Attribute.String;
     compatible_machines: Schema.Attribute.Relation<
@@ -845,7 +846,6 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    dimensions: Schema.Attribute.Component<'shared.dimensions', false>;
     images: Schema.Attribute.Media<'images', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -868,6 +868,7 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
         'Other',
       ]
     >;
+    parent: Schema.Attribute.Relation<'manyToOne', 'api::material.material'>;
     product_info: Schema.Attribute.Component<'shared.product-info', false>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
@@ -887,7 +888,6 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    variants: Schema.Attribute.Component<'shared.material-variant', true>;
   };
 }
 
@@ -940,6 +940,49 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     visibility: Schema.Attribute.Enumeration<['Public', 'Private']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'Public'>;
+  };
+}
+
+export interface ApiReferenceReference extends Struct.CollectionTypeSchema {
+  collectionName: 'references';
+  info: {
+    description: 'Reference entries for CNC tooling, base materials, and other technical specifications used across the platform';
+    displayName: 'Reference';
+    pluralName: 'references';
+    singularName: 'reference';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    card: Schema.Attribute.Component<'shared.card', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    images: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::reference.reference'
+    > &
+      Schema.Attribute.Private;
+    msds_sheet: Schema.Attribute.Media<'files' | 'images'>;
+    notes: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
+    reference_category: Schema.Attribute.Enumeration<
+      ['CNC Router Bit', 'CNC Tool Holder', 'Base Material', 'Other']
+    >;
+    specs: Schema.Attribute.DynamicZone<
+      [
+        'reference-specs.cnc-router-bit-specs',
+        'reference-specs.cnc-tool-holder-specs',
+        'reference-specs.base-material-specs',
+      ]
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1438,6 +1481,7 @@ declare module '@strapi/strapi' {
       'api::machine.machine': ApiMachineMachine;
       'api::material.material': ApiMaterialMaterial;
       'api::project.project': ApiProjectProject;
+      'api::reference.reference': ApiReferenceReference;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

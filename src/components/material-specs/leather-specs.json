@@ -7,6 +7,12 @@
   },
   "options": {},
   "attributes": {
+    "sheet_width_mm": {
+      "type": "integer"
+    },
+    "sheet_length_mm": {
+      "type": "integer"
+    },
     "leather_type": {
       "type": "enumeration",
       "enum": ["Full Grain", "Top Grain", "Genuine", "Bonded", "Suede", "Vegan", "Faux"]

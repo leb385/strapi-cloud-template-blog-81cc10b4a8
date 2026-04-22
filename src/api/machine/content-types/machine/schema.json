@@ -19,7 +19,15 @@
     },
     "category": {
       "type": "enumeration",
-      "enum": ["Laser", "CNC", "FDM Printer", "Resin Printer", "Scanner3D", "Vinyl Cutter", "Other"]
+      "enum": [
+        "Laser",
+        "CNC",
+        "FDM Printer",
+        "Resin Printer",
+        "Scanner3D",
+        "Vinyl Cutter",
+        "Other"
+      ]
     },
     "specs": {
       "type": "dynamiczone",
@@ -46,7 +54,9 @@
       "type": "media",
       "multiple": true,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "parent": {
       "type": "relation",
