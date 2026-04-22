@@ -475,6 +475,10 @@ export interface ApiBaseMaterialBaseMaterial
     card: Schema.Attribute.Component<'shared.card', false>;
     chemical_resistance: Schema.Attribute.Text;
     common_grades: Schema.Attribute.JSON;
+    compatible_router_bits: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::cnc-router-bit.cnc-router-bit'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -591,11 +595,19 @@ export interface ApiCncRouterBitCncRouterBit
     coating: Schema.Attribute.Enumeration<
       ['Uncoated', 'AlTiN', 'TiN', 'ZrN', 'TiAlN', 'DLC']
     >;
+    compatible_routers: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::cnc-router.cnc-router'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     cut_direction: Schema.Attribute.Enumeration<
       ['Upcut', 'Downcut', 'Compression', 'Straight']
+    >;
+    cuttable_materials: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::base-material.base-material'
     >;
     cutting_length_mm: Schema.Attribute.Decimal;
     description: Schema.Attribute.Text;
@@ -644,6 +656,10 @@ export interface ApiCncRouterCncRouter extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::cnc-router.cnc-router'
     >;
+    compatible_bits: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::cnc-router-bit.cnc-router-bit'
+    >;
     compatible_materials: Schema.Attribute.Relation<
       'manyToMany',
       'api::material.material'
@@ -679,6 +695,10 @@ export interface ApiCncRouterCncRouter extends Struct.CollectionTypeSchema {
       ['Trim Router', 'Brushless', 'Water-Cooled Spindle', 'Air-Cooled Spindle']
     >;
     supported_collets: Schema.Attribute.JSON;
+    supported_tool_holders: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::cnc-tool-holder.cnc-tool-holder'
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -704,6 +724,10 @@ export interface ApiCncToolHolderCncToolHolder
     card: Schema.Attribute.Component<'shared.card', false>;
     collet_range_max_mm: Schema.Attribute.Decimal;
     collet_range_min_mm: Schema.Attribute.Decimal;
+    compatible_routers: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::cnc-router.cnc-router'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1031,6 +1055,13 @@ export interface ApiMachineTypeMachineType extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     machine_footprint: Schema.Attribute.Component<'shared.dimensions', false>;
+    MachineSpecs: Schema.Attribute.DynamicZone<
+      [
+        'machine-specs.cnc-specs',
+        'machine-specs.laser-specs',
+        'machine-specs.vinyl-cutter-specs',
+      ]
+    >;
     max_layer_height_mm: Schema.Attribute.Decimal;
     max_power_watts: Schema.Attribute.Integer;
     max_speed_mm_per_min: Schema.Attribute.Integer;

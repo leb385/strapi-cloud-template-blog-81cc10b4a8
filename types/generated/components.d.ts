@@ -1,5 +1,32 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface MachineSpecsCncSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_machine_specs_cnc_specs';
+  info: {
+    displayName: 'CNC Specs';
+    icon: 'cog';
+  };
+  attributes: {};
+}
+
+export interface MachineSpecsLaserSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_machine_specs_laser_specs';
+  info: {
+    displayName: 'Laser Specs';
+    icon: 'cog';
+  };
+  attributes: {};
+}
+
+export interface MachineSpecsVinylCutterSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_machine_specs_vinyl_cutter_specs';
+  info: {
+    displayName: 'Vinyl Cutter Specs';
+    icon: 'cog';
+  };
+  attributes: {};
+}
+
 export interface SharedCard extends Struct.ComponentSchema {
   collectionName: 'components_shared_cards';
   info: {
@@ -258,6 +285,9 @@ export interface SharedTutorialSubStep extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'machine-specs.cnc-specs': MachineSpecsCncSpecs;
+      'machine-specs.laser-specs': MachineSpecsLaserSpecs;
+      'machine-specs.vinyl-cutter-specs': MachineSpecsVinylCutterSpecs;
       'shared.card': SharedCard;
       'shared.design-file': SharedDesignFile;
       'shared.dimensions': SharedDimensions;

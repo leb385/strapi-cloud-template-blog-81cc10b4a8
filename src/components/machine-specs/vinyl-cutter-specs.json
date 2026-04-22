@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_machine_specs_vinyl_cutter_specs",
+  "info": {
+    "displayName": "Vinyl Cutter Specs",
+    "icon": "cog"
+  },
+  "options": {},
+  "attributes": {},
+  "config": {}
+}

@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_machine_specs_cnc_specs",
+  "info": {
+    "displayName": "CNC Specs",
+    "icon": "cog"
+  },
+  "options": {},
+  "attributes": {},
+  "config": {}
+}

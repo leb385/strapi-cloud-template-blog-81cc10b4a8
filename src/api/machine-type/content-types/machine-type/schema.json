@@ -25,7 +25,14 @@
     },
     "category": {
       "type": "enumeration",
-      "enum": ["Laser", "CNC", "FDM Printer", "Resin Printer", "Vinyl Cutter", "Other"]
+      "enum": [
+        "Laser",
+        "CNC",
+        "FDM Printer",
+        "Resin Printer",
+        "Vinyl Cutter",
+        "Other"
+      ]
     },
     "work_area": {
       "type": "component",
@@ -68,7 +75,9 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "parent": {
       "type": "relation",
@@ -81,6 +90,14 @@
       "relation": "oneToMany",
       "target": "api::machine-type.machine-type",
       "mappedBy": "parent"
+    },
+    "MachineSpecs": {
+      "type": "dynamiczone",
+      "components": [
+        "machine-specs.cnc-specs",
+        "machine-specs.laser-specs",
+        "machine-specs.vinyl-cutter-specs"
+      ]
     }
   }
 }

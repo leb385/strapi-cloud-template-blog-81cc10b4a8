@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_machine_specs_laser_specs",
+  "info": {
+    "displayName": "Laser Specs",
+    "icon": "cog"
+  },
+  "options": {},
+  "attributes": {},
+  "config": {}
+}
