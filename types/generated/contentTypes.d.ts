@@ -644,6 +644,10 @@ export interface ApiCncRouterCncRouter extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::cnc-router.cnc-router'
     >;
+    compatible_materials: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::material.material'
+    >;
     controller: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -666,6 +670,7 @@ export interface ApiCncRouterCncRouter extends Struct.CollectionTypeSchema {
       'manyToOne',
       'api::cnc-router.cnc-router'
     >;
+    projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
@@ -792,6 +797,10 @@ export interface ApiFdmPrinterFdmPrinter extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::fdm-printer.fdm-printer'
     >;
+    compatible_materials: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::material.material'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -824,6 +833,7 @@ export interface ApiFdmPrinterFdmPrinter extends Struct.CollectionTypeSchema {
       'manyToOne',
       'api::fdm-printer.fdm-printer'
     >;
+    projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
@@ -946,6 +956,10 @@ export interface ApiLaserCutterLaserCutter extends Struct.CollectionTypeSchema {
     >;
     chiller_required: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
+    compatible_materials: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::material.material'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -970,6 +984,7 @@ export interface ApiLaserCutterLaserCutter extends Struct.CollectionTypeSchema {
     >;
     pass_through: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     power_w: Schema.Attribute.Integer;
+    projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     rotary_attachment: Schema.Attribute.Boolean &
@@ -1094,9 +1109,33 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
     card: Schema.Attribute.Component<'shared.card', false>;
     color: Schema.Attribute.String;
     color_hex: Schema.Attribute.String;
+    compatible_cnc_routers: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::cnc-router.cnc-router'
+    >;
+    compatible_fdm_printers: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::fdm-printer.fdm-printer'
+    >;
+    compatible_laser_cutters: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::laser-cutter.laser-cutter'
+    >;
     compatible_machines: Schema.Attribute.Relation<
       'manyToMany',
       'api::machine-type.machine-type'
+    >;
+    compatible_resin_printers: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::resin-printer.resin-printer'
+    >;
+    compatible_three_d_scanners: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::three-d-scanner.three-d-scanner'
+    >;
+    compatible_vinyl_cutters: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::vinyl-cutter.vinyl-cutter'
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1157,6 +1196,10 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::category.category'
     >;
+    cnc_routers: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::cnc-router.cnc-router'
+    >;
     cover_image: Schema.Attribute.Media<'images'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1167,6 +1210,14 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       ['Beginner', 'Intermediate', 'Advanced', 'Expert']
     >;
     estimated_minutes: Schema.Attribute.Integer;
+    fdm_printers: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::fdm-printer.fdm-printer'
+    >;
+    laser_cutters: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::laser-cutter.laser-cutter'
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1183,11 +1234,23 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::machine-type.machine-type'
     >;
+    resin_printers: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::resin-printer.resin-printer'
+    >;
     slug: Schema.Attribute.UID<'name'>;
+    three_d_scanners: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::three-d-scanner.three-d-scanner'
+    >;
     tutorial_steps: Schema.Attribute.Component<'shared.tutorial-step', true>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    vinyl_cutters: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::vinyl-cutter.vinyl-cutter'
+    >;
     visibility: Schema.Attribute.Enumeration<['Public', 'Private']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'Public'>;
@@ -1213,6 +1276,10 @@ export interface ApiResinPrinterResinPrinter
       'oneToMany',
       'api::resin-printer.resin-printer'
     >;
+    compatible_materials: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::material.material'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1236,6 +1303,7 @@ export interface ApiResinPrinterResinPrinter
     print_technology: Schema.Attribute.Enumeration<
       ['MSLA', 'DLP', 'SLA', 'MLSA']
     >;
+    projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
@@ -1268,6 +1336,10 @@ export interface ApiThreeDScannerThreeDScanner
       'api::three-d-scanner.three-d-scanner'
     >;
     color_capture: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    compatible_materials: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::material.material'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1287,6 +1359,7 @@ export interface ApiThreeDScannerThreeDScanner
       'api::three-d-scanner.three-d-scanner'
     >;
     point_accuracy_mm: Schema.Attribute.Decimal;
+    projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     scan_method: Schema.Attribute.Enumeration<
@@ -1320,6 +1393,10 @@ export interface ApiVinylCutterVinylCutter extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::vinyl-cutter.vinyl-cutter'
     >;
+    compatible_materials: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::material.material'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1342,6 +1419,7 @@ export interface ApiVinylCutterVinylCutter extends Struct.CollectionTypeSchema {
       'api::vinyl-cutter.vinyl-cutter'
     >;
     print_and_cut: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
