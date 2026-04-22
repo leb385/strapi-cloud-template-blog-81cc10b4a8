@@ -95,6 +95,12 @@
       "multiple": true,
       "required": false,
       "allowedTypes": ["images"]
+    },
+    "compatible_router_bits": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::cnc-router-bit.cnc-router-bit",
+      "mappedBy": "cuttable_materials"
     }
   }
 }
