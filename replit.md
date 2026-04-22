@@ -32,7 +32,8 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - `plugin::users-permissions.user` — Extended with display_name, avatar (image), about (text)
 
 ## Shared Components
-- `shared/card` — Title, description, image card
+- `shared/card` — Display card: name, slug, tagline, description, image (used on every collection)
+- `shared/purchaseable` — Commercial info for buyable items: manufacturer, model, SKU, barcode, retail_price, MSRP, currency, available, purchase_url, warranty_months (used on all machine/product/material collections)
 - `shared/seo` — SEO metadata
 - `shared/media` — Single media embed
 - `shared/quote` — Pull quote
@@ -47,6 +48,7 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - `shared/design-file` — File attachment, format (SVG/DXF/AI/EPS/PDF/STL/G-Code), software, notes
 - `shared/machine-feature` — Single feature name string (repeatable on machine-type)
 - `shared/machine-common` — Universal machine specs: footprint (dimensions), weight, connectivity (JSON array), electrical (voltage/amperage/phase), dust collection (required + CFM), compressed air (required + PSI), noise level
+- NOTE: `shared/card` and `shared/purchaseable` are on every major collection. Machine collections (laser-cutter, cnc-router, fdm-printer, resin-printer, three-d-scanner, vinyl-cutter, machine-type) no longer have top-level manufacturer/model — those fields moved into the `purchaseable` component.
 
 ## Project Structure
 - `src/api/` - All collection types (controller/routes/services/schema per collection)

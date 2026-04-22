@@ -23,12 +23,6 @@
     "description": {
       "type": "text"
     },
-    "manufacturer": {
-      "type": "string"
-    },
-    "model": {
-      "type": "string"
-    },
     "build_volume": {
       "type": "component",
       "component": "shared.dimensions",
@@ -74,6 +68,16 @@
     "enclosure": {
       "type": "boolean",
       "default": false
+    },
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
+    },
+    "purchaseable": {
+      "type": "component",
+      "component": "shared.purchaseable",
+      "repeatable": false
     },
     "machine_common": {
       "type": "component",

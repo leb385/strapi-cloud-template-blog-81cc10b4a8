@@ -23,9 +23,6 @@
     "description": {
       "type": "text"
     },
-    "manufacturer": {
-      "type": "string"
-    },
     "holder_type": {
       "type": "enumeration",
       "enum": ["ER Collet Chuck", "HSK", "BT", "CAT", "R8", "Shrink Fit", "Hydraulic", "Milling Chuck"]
@@ -52,9 +49,14 @@
     "balance_grade": {
       "type": "string"
     },
-    "product_info": {
+    "card": {
       "type": "component",
-      "component": "shared.product-info",
+      "component": "shared.card",
+      "repeatable": false
+    },
+    "purchaseable": {
+      "type": "component",
+      "component": "shared.purchaseable",
       "repeatable": false
     },
     "images": {

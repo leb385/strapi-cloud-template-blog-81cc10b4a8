@@ -3,13 +3,16 @@ import type { Schema, Struct } from '@strapi/strapi';
 export interface SharedCard extends Struct.ComponentSchema {
   collectionName: 'components_shared_cards';
   info: {
+    description: 'Display card with name, slug, tagline, description, and image';
     displayName: 'Card';
     icon: 'apps';
   };
   attributes: {
-    Description: Schema.Attribute.Blocks;
-    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
-    Title: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String;
+    slug: Schema.Attribute.UID<'name'>;
+    tagline: Schema.Attribute.String;
   };
 }
 
@@ -149,6 +152,30 @@ export interface SharedProductInfo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedPurchaseable extends Struct.ComponentSchema {
+  collectionName: 'components_shared_purchaseables';
+  info: {
+    description: 'Commercial info for any item that can be purchased: manufacturer, model, SKU, pricing, availability';
+    displayName: 'Purchaseable';
+    icon: 'shoppingCart';
+  };
+  attributes: {
+    available: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    barcode: Schema.Attribute.String;
+    currency: Schema.Attribute.Enumeration<
+      ['USD', 'EUR', 'GBP', 'CAD', 'AUD']
+    > &
+      Schema.Attribute.DefaultTo<'USD'>;
+    manufacturer: Schema.Attribute.String;
+    model: Schema.Attribute.String;
+    msrp: Schema.Attribute.Decimal;
+    purchase_url: Schema.Attribute.String;
+    retail_price: Schema.Attribute.Decimal;
+    sku: Schema.Attribute.String;
+    warranty_months: Schema.Attribute.Integer;
+  };
+}
+
 export interface SharedQuote extends Struct.ComponentSchema {
   collectionName: 'components_shared_quotes';
   info: {
@@ -240,6 +267,7 @@ declare module '@strapi/strapi' {
       'shared.material-variant': SharedMaterialVariant;
       'shared.media': SharedMedia;
       'shared.product-info': SharedProductInfo;
+      'shared.purchaseable': SharedPurchaseable;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;

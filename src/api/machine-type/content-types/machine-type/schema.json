@@ -27,12 +27,6 @@
       "type": "enumeration",
       "enum": ["Laser", "CNC", "FDM Printer", "Resin Printer", "Vinyl Cutter", "Other"]
     },
-    "manufacturer": {
-      "type": "string"
-    },
-    "model": {
-      "type": "string"
-    },
     "work_area": {
       "type": "component",
       "component": "shared.dimensions",
@@ -59,6 +53,16 @@
       "type": "component",
       "component": "shared.machine-feature",
       "repeatable": true
+    },
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
+    },
+    "purchaseable": {
+      "type": "component",
+      "component": "shared.purchaseable",
+      "repeatable": false
     },
     "image": {
       "type": "media",

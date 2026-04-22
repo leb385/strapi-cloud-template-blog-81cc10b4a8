@@ -23,12 +23,6 @@
     "description": {
       "type": "text"
     },
-    "manufacturer": {
-      "type": "string"
-    },
-    "model": {
-      "type": "string"
-    },
     "scan_method": {
       "type": "enumeration",
       "enum": ["Structured Light", "Laser", "Photogrammetry", "CT", "Touch Probe"]
@@ -54,6 +48,16 @@
     "texture_capture": {
       "type": "boolean",
       "default": false
+    },
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
+    },
+    "purchaseable": {
+      "type": "component",
+      "component": "shared.purchaseable",
+      "repeatable": false
     },
     "machine_common": {
       "type": "component",

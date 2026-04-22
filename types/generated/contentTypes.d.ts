@@ -472,6 +472,7 @@ export interface ApiBaseMaterialBaseMaterial
     draftAndPublish: false;
   };
   attributes: {
+    card: Schema.Attribute.Component<'shared.card', false>;
     chemical_resistance: Schema.Attribute.Text;
     common_grades: Schema.Attribute.JSON;
     createdAt: Schema.Attribute.DateTime;
@@ -586,6 +587,7 @@ export interface ApiCncRouterBitCncRouterBit
         'Tapered',
       ]
     >;
+    card: Schema.Attribute.Component<'shared.card', false>;
     coating: Schema.Attribute.Enumeration<
       ['Uncoated', 'AlTiN', 'TiN', 'ZrN', 'TiAlN', 'DLC']
     >;
@@ -609,12 +611,11 @@ export interface ApiCncRouterBitCncRouterBit
       'api::cnc-router-bit.cnc-router-bit'
     > &
       Schema.Attribute.Private;
-    manufacturer: Schema.Attribute.String;
     max_rpm: Schema.Attribute.Integer;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     overall_length_mm: Schema.Attribute.Decimal;
-    product_info: Schema.Attribute.Component<'shared.product-info', false>;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     shank_diameter_mm: Schema.Attribute.Decimal;
     slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
@@ -638,6 +639,7 @@ export interface ApiCncRouterCncRouter extends Struct.CollectionTypeSchema {
     atc_positions: Schema.Attribute.Integer;
     automatic_tool_changer: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
+    card: Schema.Attribute.Component<'shared.card', false>;
     children: Schema.Attribute.Relation<
       'oneToMany',
       'api::cnc-router.cnc-router'
@@ -656,17 +658,16 @@ export interface ApiCncRouterCncRouter extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
-    manufacturer: Schema.Attribute.String;
     max_rpm: Schema.Attribute.Integer;
     min_rpm: Schema.Attribute.Integer;
     mist_coolant: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    model: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     parent: Schema.Attribute.Relation<
       'manyToOne',
       'api::cnc-router.cnc-router'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
     spindle_power_w: Schema.Attribute.Integer;
     spindle_type: Schema.Attribute.Enumeration<
@@ -695,6 +696,7 @@ export interface ApiCncToolHolderCncToolHolder
   };
   attributes: {
     balance_grade: Schema.Attribute.String;
+    card: Schema.Attribute.Component<'shared.card', false>;
     collet_range_max_mm: Schema.Attribute.Decimal;
     collet_range_min_mm: Schema.Attribute.Decimal;
     createdAt: Schema.Attribute.DateTime;
@@ -721,11 +723,10 @@ export interface ApiCncToolHolderCncToolHolder
       'api::cnc-tool-holder.cnc-tool-holder'
     > &
       Schema.Attribute.Private;
-    manufacturer: Schema.Attribute.String;
     max_rpm: Schema.Attribute.Integer;
     name: Schema.Attribute.String & Schema.Attribute.Required;
-    product_info: Schema.Attribute.Component<'shared.product-info', false>;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
     taper_size: Schema.Attribute.String;
     taper_standard: Schema.Attribute.Enumeration<
@@ -748,6 +749,7 @@ export interface ApiCompanyCompany extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    card: Schema.Attribute.Component<'shared.card', false>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -785,6 +787,7 @@ export interface ApiFdmPrinterFdmPrinter extends Struct.CollectionTypeSchema {
     auto_bed_leveling: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     build_volume: Schema.Attribute.Component<'shared.dimensions', false>;
+    card: Schema.Attribute.Component<'shared.card', false>;
     children: Schema.Attribute.Relation<
       'oneToMany',
       'api::fdm-printer.fdm-printer'
@@ -812,11 +815,9 @@ export interface ApiFdmPrinterFdmPrinter extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
-    manufacturer: Schema.Attribute.String;
     max_bed_temp_c: Schema.Attribute.Integer;
     max_nozzle_temp_c: Schema.Attribute.Integer;
     max_print_speed_mm_per_s: Schema.Attribute.Integer;
-    model: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     nozzle_diameter_mm: Schema.Attribute.Decimal;
     parent: Schema.Attribute.Relation<
@@ -824,6 +825,7 @@ export interface ApiFdmPrinterFdmPrinter extends Struct.CollectionTypeSchema {
       'api::fdm-printer.fdm-printer'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -882,6 +884,7 @@ export interface ApiFilamentFilament extends Struct.CollectionTypeSchema {
     print_temp_min: Schema.Attribute.Integer;
     product_info: Schema.Attribute.Component<'shared.product-info', false>;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -936,6 +939,7 @@ export interface ApiLaserCutterLaserCutter extends Struct.CollectionTypeSchema {
     air_assist: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     autofocus: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     camera: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    card: Schema.Attribute.Component<'shared.card', false>;
     children: Schema.Attribute.Relation<
       'oneToMany',
       'api::laser-cutter.laser-cutter'
@@ -958,9 +962,7 @@ export interface ApiLaserCutterLaserCutter extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
-    manufacturer: Schema.Attribute.String;
     max_speed_mm_per_min: Schema.Attribute.Integer;
-    model: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     parent: Schema.Attribute.Relation<
       'manyToOne',
@@ -969,6 +971,7 @@ export interface ApiLaserCutterLaserCutter extends Struct.CollectionTypeSchema {
     pass_through: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     power_w: Schema.Attribute.Integer;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     rotary_attachment: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     slug: Schema.Attribute.UID<'name'>;
@@ -992,6 +995,7 @@ export interface ApiMachineTypeMachineType extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    card: Schema.Attribute.Component<'shared.card', false>;
     category: Schema.Attribute.Enumeration<
       ['Laser', 'CNC', 'FDM Printer', 'Resin Printer', 'Vinyl Cutter', 'Other']
     >;
@@ -1012,18 +1016,17 @@ export interface ApiMachineTypeMachineType extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     machine_footprint: Schema.Attribute.Component<'shared.dimensions', false>;
-    manufacturer: Schema.Attribute.String;
     max_layer_height_mm: Schema.Attribute.Decimal;
     max_power_watts: Schema.Attribute.Integer;
     max_speed_mm_per_min: Schema.Attribute.Integer;
     min_layer_height_mm: Schema.Attribute.Decimal;
-    model: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     parent: Schema.Attribute.Relation<
       'manyToOne',
       'api::machine-type.machine-type'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1066,6 +1069,7 @@ export interface ApiMaterialItemMaterialItem
     name: Schema.Attribute.String & Schema.Attribute.Required;
     product_info: Schema.Attribute.Component<'shared.product-info', false>;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     quantity_per_pack: Schema.Attribute.Integer;
     slug: Schema.Attribute.UID<'name'>;
     subcategory: Schema.Attribute.String;
@@ -1122,6 +1126,7 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
     name: Schema.Attribute.String & Schema.Attribute.Required;
     product_info: Schema.Attribute.Component<'shared.product-info', false>;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
     subcategory: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
@@ -1203,6 +1208,7 @@ export interface ApiResinPrinterResinPrinter
   };
   attributes: {
     build_volume: Schema.Attribute.Component<'shared.dimensions', false>;
+    card: Schema.Attribute.Component<'shared.card', false>;
     children: Schema.Attribute.Relation<
       'oneToMany',
       'api::resin-printer.resin-printer'
@@ -1221,9 +1227,7 @@ export interface ApiResinPrinterResinPrinter
     > &
       Schema.Attribute.Private;
     machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
-    manufacturer: Schema.Attribute.String;
     max_lift_speed_mm_per_min: Schema.Attribute.Integer;
-    model: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     parent: Schema.Attribute.Relation<
       'manyToOne',
@@ -1233,6 +1237,7 @@ export interface ApiResinPrinterResinPrinter
       ['MSLA', 'DLP', 'SLA', 'MLSA']
     >;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1257,6 +1262,7 @@ export interface ApiThreeDScannerThreeDScanner
   };
   attributes: {
     accuracy_mm: Schema.Attribute.Decimal;
+    card: Schema.Attribute.Component<'shared.card', false>;
     children: Schema.Attribute.Relation<
       'oneToMany',
       'api::three-d-scanner.three-d-scanner'
@@ -1274,8 +1280,6 @@ export interface ApiThreeDScannerThreeDScanner
     > &
       Schema.Attribute.Private;
     machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
-    manufacturer: Schema.Attribute.String;
-    model: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     output_formats: Schema.Attribute.JSON;
     parent: Schema.Attribute.Relation<
@@ -1284,6 +1288,7 @@ export interface ApiThreeDScannerThreeDScanner
     >;
     point_accuracy_mm: Schema.Attribute.Decimal;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     scan_method: Schema.Attribute.Enumeration<
       ['Structured Light', 'Laser', 'Photogrammetry', 'CT', 'Touch Probe']
     >;
@@ -1310,6 +1315,7 @@ export interface ApiVinylCutterVinylCutter extends Struct.CollectionTypeSchema {
   };
   attributes: {
     blade_offset_mm: Schema.Attribute.Decimal;
+    card: Schema.Attribute.Component<'shared.card', false>;
     children: Schema.Attribute.Relation<
       'oneToMany',
       'api::vinyl-cutter.vinyl-cutter'
@@ -1326,12 +1332,10 @@ export interface ApiVinylCutterVinylCutter extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
-    manufacturer: Schema.Attribute.String;
     max_cutting_force_g: Schema.Attribute.Integer;
     max_cutting_speed_mm_per_s: Schema.Attribute.Integer;
     max_cutting_width_mm: Schema.Attribute.Integer;
     max_media_thickness_mm: Schema.Attribute.Decimal;
-    model: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     parent: Schema.Attribute.Relation<
       'manyToOne',
@@ -1339,6 +1343,7 @@ export interface ApiVinylCutterVinylCutter extends Struct.CollectionTypeSchema {
     >;
     print_and_cut: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     publishedAt: Schema.Attribute.DateTime;
+    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

@@ -60,14 +60,19 @@
     "bed_temp_max": {
       "type": "integer"
     },
-    "product_info": {
-      "type": "component",
-      "component": "shared.product-info",
-      "repeatable": false
-    },
     "card": {
       "type": "component",
       "component": "shared.card",
+      "repeatable": false
+    },
+    "purchaseable": {
+      "type": "component",
+      "component": "shared.purchaseable",
+      "repeatable": false
+    },
+    "product_info": {
+      "type": "component",
+      "component": "shared.product-info",
       "repeatable": false
     },
     "images": {

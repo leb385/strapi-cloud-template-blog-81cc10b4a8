@@ -17,23 +17,19 @@
     "logo": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
+      "allowedTypes": ["images", "files", "videos", "audios"]
     },
     "Website": {
       "type": "string"
     },
     "Type": {
       "type": "enumeration",
-      "enum": [
-        "Manufacturer",
-        "Supplier",
-        "Project Source"
-      ]
+      "enum": ["Manufacturer", "Supplier", "Project Source"]
+    },
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
     }
   }
 }

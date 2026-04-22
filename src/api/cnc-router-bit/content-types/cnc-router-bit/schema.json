@@ -23,9 +23,6 @@
     "description": {
       "type": "text"
     },
-    "manufacturer": {
-      "type": "string"
-    },
     "diameter_mm": {
       "type": "decimal",
       "required": true
@@ -65,9 +62,14 @@
     "max_rpm": {
       "type": "integer"
     },
-    "product_info": {
+    "card": {
       "type": "component",
-      "component": "shared.product-info",
+      "component": "shared.card",
+      "repeatable": false
+    },
+    "purchaseable": {
+      "type": "component",
+      "component": "shared.purchaseable",
       "repeatable": false
     },
     "images": {

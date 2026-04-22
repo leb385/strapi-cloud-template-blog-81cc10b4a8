@@ -2,25 +2,28 @@
   "collectionName": "components_shared_cards",
   "info": {
     "displayName": "Card",
-    "icon": "apps"
+    "icon": "apps",
+    "description": "Display card with name, slug, tagline, description, and image"
   },
   "options": {},
   "attributes": {
-    "Title": {
+    "name": {
       "type": "string"
     },
-    "Description": {
-      "type": "blocks"
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
     },
-    "Image": {
+    "tagline": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
+      "allowedTypes": ["images"]
     }
   },
   "config": {}

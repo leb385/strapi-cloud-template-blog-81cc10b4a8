@@ -85,6 +85,11 @@
     "notes": {
       "type": "text"
     },
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
+    },
     "images": {
       "type": "media",
       "multiple": true,

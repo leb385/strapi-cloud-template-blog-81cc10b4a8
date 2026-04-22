@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_shared_purchaseables",
+  "info": {
+    "displayName": "Purchaseable",
+    "icon": "shoppingCart",
+    "description": "Commercial info for any item that can be purchased: manufacturer, model, SKU, pricing, availability"
+  },
+  "options": {},
+  "attributes": {
+    "manufacturer": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "retail_price": {
+      "type": "decimal"
+    },
+    "msrp": {
+      "type": "decimal"
+    },
+    "currency": {
+      "type": "enumeration",
+      "enum": ["USD", "EUR", "GBP", "CAD", "AUD"],
+      "default": "USD"
+    },
+    "available": {
+      "type": "boolean",
+      "default": true
+    },
+    "purchase_url": {
+      "type": "string"
+    },
+    "warranty_months": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}
