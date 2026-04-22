@@ -443,7 +443,7 @@ export interface ApiAboutAbout extends Struct.SingleTypeSchema {
   };
   attributes: {
     blocks: Schema.Attribute.DynamicZone<
-      ['shared.media', 'shared.quote', 'shared.rich-text', 'shared.slider']
+      ['shared.media', 'shared.rich-text', 'shared.slider']
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -456,75 +456,6 @@ export interface ApiAboutAbout extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-  };
-}
-
-export interface ApiBaseMaterialBaseMaterial
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'base_materials';
-  info: {
-    description: 'Fundamental material science data (aluminum, ABS, steel, copper, wood, etc.) with physical and mechanical properties';
-    displayName: 'Base Material';
-    pluralName: 'base-materials';
-    singularName: 'base-material';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    card: Schema.Attribute.Component<'shared.card', false>;
-    chemical_resistance: Schema.Attribute.Text;
-    common_grades: Schema.Attribute.JSON;
-    compatible_router_bits: Schema.Attribute.Relation<
-      'manyToMany',
-      'api::cnc-router-bit.cnc-router-bit'
-    >;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    density_kg_per_m3: Schema.Attribute.Decimal;
-    electrical_conductivity: Schema.Attribute.Enumeration<
-      ['Conductor', 'Semiconductor', 'Insulator']
-    >;
-    elongation_percent: Schema.Attribute.Decimal;
-    flammability_rating: Schema.Attribute.String;
-    glass_transition_temp_c: Schema.Attribute.Integer;
-    hardness_hb: Schema.Attribute.Decimal;
-    hardness_hrc: Schema.Attribute.Decimal;
-    images: Schema.Attribute.Media<'images', true>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::base-material.base-material'
-    > &
-      Schema.Attribute.Private;
-    material_family: Schema.Attribute.Enumeration<
-      [
-        'Metal',
-        'Polymer',
-        'Wood',
-        'Ceramic',
-        'Glass',
-        'Composite',
-        'Natural Fiber',
-        'Elastomer',
-        'Foam',
-        'Other',
-      ]
-    >;
-    max_service_temp_c: Schema.Attribute.Integer;
-    melting_point_c: Schema.Attribute.Integer;
-    msds_sheet: Schema.Attribute.Media<'files' | 'images'>;
-    notes: Schema.Attribute.Text;
-    publishedAt: Schema.Attribute.DateTime;
-    specific_gravity: Schema.Attribute.Decimal;
-    tensile_strength_mpa: Schema.Attribute.Decimal;
-    thermal_conductivity_w_per_mk: Schema.Attribute.Decimal;
-    thermal_expansion_um_per_mk: Schema.Attribute.Decimal;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    yield_strength_mpa: Schema.Attribute.Decimal;
   };
 }
 
@@ -552,133 +483,6 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiCncRouterBitCncRouterBit
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'cnc_router_bits';
-  info: {
-    description: 'CNC router bits and end mills with geometry, coating, and material specs';
-    displayName: 'CNC Router Bit';
-    pluralName: 'cnc-router-bits';
-    singularName: 'cnc-router-bit';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    bit_material: Schema.Attribute.Enumeration<
-      ['Carbide', 'HSS', 'Cobalt', 'Diamond', 'Cermet']
-    >;
-    bit_type: Schema.Attribute.Enumeration<
-      [
-        'Spiral',
-        'Ball Nose',
-        'V-Bit',
-        'Surfacing',
-        'Keyhole',
-        'Dado',
-        'Mortising',
-        'Tapered',
-      ]
-    >;
-    card: Schema.Attribute.Component<'shared.card', false>;
-    coating: Schema.Attribute.Enumeration<
-      ['Uncoated', 'AlTiN', 'TiN', 'ZrN', 'TiAlN', 'DLC']
-    >;
-    compatible_machines: Schema.Attribute.Relation<
-      'manyToMany',
-      'api::machine.machine'
-    >;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    cut_direction: Schema.Attribute.Enumeration<
-      ['Upcut', 'Downcut', 'Compression', 'Straight']
-    >;
-    cuttable_materials: Schema.Attribute.Relation<
-      'manyToMany',
-      'api::base-material.base-material'
-    >;
-    cutting_length_mm: Schema.Attribute.Decimal;
-    diameter_mm: Schema.Attribute.Decimal & Schema.Attribute.Required;
-    flutes: Schema.Attribute.Integer;
-    geometry: Schema.Attribute.Enumeration<
-      ['Single Flute', 'Double Flute', 'O-Flute', 'Roughing', 'Finishing']
-    >;
-    images: Schema.Attribute.Media<'images', true>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::cnc-router-bit.cnc-router-bit'
-    > &
-      Schema.Attribute.Private;
-    max_rpm: Schema.Attribute.Integer;
-    overall_length_mm: Schema.Attribute.Decimal;
-    publishedAt: Schema.Attribute.DateTime;
-    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
-    shank_diameter_mm: Schema.Attribute.Decimal;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiCncToolHolderCncToolHolder
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'cnc_tool_holders';
-  info: {
-    description: 'CNC tool holders, collet chucks, and taper adapters';
-    displayName: 'CNC Tool Holder';
-    pluralName: 'cnc-tool-holders';
-    singularName: 'cnc-tool-holder';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    balance_grade: Schema.Attribute.String;
-    card: Schema.Attribute.Component<'shared.card', false>;
-    collet_range_max_mm: Schema.Attribute.Decimal;
-    collet_range_min_mm: Schema.Attribute.Decimal;
-    compatible_machines: Schema.Attribute.Relation<
-      'manyToMany',
-      'api::machine.machine'
-    >;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    gauge_length_mm: Schema.Attribute.Decimal;
-    holder_type: Schema.Attribute.Enumeration<
-      [
-        'ER Collet Chuck',
-        'HSK',
-        'BT',
-        'CAT',
-        'R8',
-        'Shrink Fit',
-        'Hydraulic',
-        'Milling Chuck',
-      ]
-    >;
-    images: Schema.Attribute.Media<'images', true>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::cnc-tool-holder.cnc-tool-holder'
-    > &
-      Schema.Attribute.Private;
-    max_rpm: Schema.Attribute.Integer;
-    publishedAt: Schema.Attribute.DateTime;
-    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
-    taper_size: Schema.Attribute.String;
-    taper_standard: Schema.Attribute.Enumeration<
-      ['ISO', 'BT', 'HSK', 'CAT', 'R8', 'Custom']
-    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -780,10 +584,6 @@ export interface ApiMachineMachine extends Struct.CollectionTypeSchema {
       ]
     >;
     children: Schema.Attribute.Relation<'oneToMany', 'api::machine.machine'>;
-    compatible_bits: Schema.Attribute.Relation<
-      'manyToMany',
-      'api::cnc-router-bit.cnc-router-bit'
-    >;
     compatible_materials: Schema.Attribute.Relation<
       'manyToMany',
       'api::material.material'
@@ -812,10 +612,6 @@ export interface ApiMachineMachine extends Struct.CollectionTypeSchema {
         'machine-specs.three-d-scanner-specs',
         'machine-specs.vinyl-cutter-specs',
       ]
-    >;
-    supported_tool_holders: Schema.Attribute.Relation<
-      'manyToMany',
-      'api::cnc-tool-holder.cnc-tool-holder'
     >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -869,7 +665,6 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
       ]
     >;
     parent: Schema.Attribute.Relation<'manyToOne', 'api::material.material'>;
-    product_info: Schema.Attribute.Component<'shared.product-info', false>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     specs: Schema.Attribute.DynamicZone<
@@ -1472,10 +1267,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::about.about': ApiAboutAbout;
-      'api::base-material.base-material': ApiBaseMaterialBaseMaterial;
       'api::category.category': ApiCategoryCategory;
-      'api::cnc-router-bit.cnc-router-bit': ApiCncRouterBitCncRouterBit;
-      'api::cnc-tool-holder.cnc-tool-holder': ApiCncToolHolderCncToolHolder;
       'api::company.company': ApiCompanyCompany;
       'api::global.global': ApiGlobalGlobal;
       'api::machine.machine': ApiMachineMachine;

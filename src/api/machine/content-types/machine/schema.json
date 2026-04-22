@@ -81,18 +81,6 @@
       "relation": "manyToMany",
       "target": "api::material.material",
       "mappedBy": "compatible_machines"
-    },
-    "compatible_bits": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::cnc-router-bit.cnc-router-bit",
-      "inversedBy": "compatible_machines"
-    },
-    "supported_tool_holders": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::cnc-tool-holder.cnc-tool-holder",
-      "inversedBy": "compatible_machines"
     }
   }
 }

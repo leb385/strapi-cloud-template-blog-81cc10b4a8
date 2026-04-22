@@ -19,13 +19,21 @@
     },
     "visibility": {
       "type": "enumeration",
-      "enum": ["Public", "Private"],
+      "enum": [
+        "Public",
+        "Private"
+      ],
       "default": "Public",
       "required": true
     },
     "difficulty_level": {
       "type": "enumeration",
-      "enum": ["Beginner", "Intermediate", "Advanced", "Expert"]
+      "enum": [
+        "Beginner",
+        "Intermediate",
+        "Advanced",
+        "Expert"
+      ]
     },
     "estimated_minutes": {
       "type": "integer"
@@ -66,7 +74,9 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

@@ -65,16 +65,13 @@
       "component": "shared.purchaseable",
       "repeatable": false
     },
-    "product_info": {
-      "type": "component",
-      "component": "shared.product-info",
-      "repeatable": false
-    },
     "images": {
       "type": "media",
       "multiple": true,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "specs": {
       "type": "dynamiczone",
