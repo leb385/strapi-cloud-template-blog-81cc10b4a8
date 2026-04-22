@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_material_specs_acrylic_specs",
+  "info": {
+    "displayName": "Plastic Sheet Specs",
+    "icon": "grid",
+    "description": "Specs for acrylic, polycarbonate, PETG, and other plastic sheet materials"
+  },
+  "options": {},
+  "attributes": {
+    "plastic_type": {
+      "type": "enumeration",
+      "enum": ["Acrylic", "Polycarbonate", "PETG", "PVC", "HDPE", "LDPE", "Polypropylene", "Styrene", "Other"]
+    },
+    "cast_or_extruded": {
+      "type": "enumeration",
+      "enum": ["Cast", "Extruded"]
+    },
+    "uv_resistant": {
+      "type": "boolean",
+      "default": false
+    },
+    "optical_grade": {
+      "type": "boolean",
+      "default": false
+    },
+    "light_transmittance_percent": {
+      "type": "decimal"
+    },
+    "impact_resistant": {
+      "type": "boolean",
+      "default": false
+    },
+    "flame_rating": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

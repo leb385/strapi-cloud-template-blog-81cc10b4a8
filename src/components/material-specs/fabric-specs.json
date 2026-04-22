@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_material_specs_fabric_specs",
+  "info": {
+    "displayName": "Fabric Specs",
+    "icon": "crop",
+    "description": "Specs for fabric and textile sheet materials"
+  },
+  "options": {},
+  "attributes": {
+    "fabric_type": {
+      "type": "enumeration",
+      "enum": ["Natural", "Synthetic", "Blended", "Non-Woven"]
+    },
+    "fiber_content": {
+      "type": "string"
+    },
+    "weave": {
+      "type": "enumeration",
+      "enum": ["Plain", "Twill", "Satin", "Canvas", "Knit", "Non-Woven", "Other"]
+    },
+    "weight_gsm": {
+      "type": "decimal"
+    },
+    "width_mm": {
+      "type": "integer"
+    },
+    "stretch": {
+      "type": "enumeration",
+      "enum": ["None", "Two-Way", "Four-Way"]
+    },
+    "waterproof": {
+      "type": "boolean",
+      "default": false
+    },
+    "fire_retardant": {
+      "type": "boolean",
+      "default": false
+    },
+    "thread_count": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}

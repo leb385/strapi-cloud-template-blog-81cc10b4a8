@@ -977,6 +977,8 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
         'Foam',
         'Leather',
         'Composite',
+        'Resin',
+        'Filament',
         'Other',
       ]
     >;
@@ -985,6 +987,18 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     slug: Schema.Attribute.UID<'name'>;
+    specs: Schema.Attribute.DynamicZone<
+      [
+        'material-specs.plywood-specs',
+        'material-specs.acrylic-specs',
+        'material-specs.metal-sheet-specs',
+        'material-specs.resin-specs',
+        'material-specs.filament-specs',
+        'material-specs.fabric-specs',
+        'material-specs.foam-specs',
+        'material-specs.leather-specs',
+      ]
+    >;
     subcategory: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

@@ -141,6 +141,254 @@ export interface MachineSpecsVinylCutterSpecs extends Struct.ComponentSchema {
   };
 }
 
+export interface MaterialSpecsAcrylicSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_material_specs_acrylic_specs';
+  info: {
+    description: 'Specs for acrylic, polycarbonate, PETG, and other plastic sheet materials';
+    displayName: 'Plastic Sheet Specs';
+    icon: 'grid';
+  };
+  attributes: {
+    cast_or_extruded: Schema.Attribute.Enumeration<['Cast', 'Extruded']>;
+    flame_rating: Schema.Attribute.String;
+    impact_resistant: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    light_transmittance_percent: Schema.Attribute.Decimal;
+    optical_grade: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    plastic_type: Schema.Attribute.Enumeration<
+      [
+        'Acrylic',
+        'Polycarbonate',
+        'PETG',
+        'PVC',
+        'HDPE',
+        'LDPE',
+        'Polypropylene',
+        'Styrene',
+        'Other',
+      ]
+    >;
+    uv_resistant: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface MaterialSpecsFabricSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_material_specs_fabric_specs';
+  info: {
+    description: 'Specs for fabric and textile sheet materials';
+    displayName: 'Fabric Specs';
+    icon: 'crop';
+  };
+  attributes: {
+    fabric_type: Schema.Attribute.Enumeration<
+      ['Natural', 'Synthetic', 'Blended', 'Non-Woven']
+    >;
+    fiber_content: Schema.Attribute.String;
+    fire_retardant: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    stretch: Schema.Attribute.Enumeration<['None', 'Two-Way', 'Four-Way']>;
+    thread_count: Schema.Attribute.Integer;
+    waterproof: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    weave: Schema.Attribute.Enumeration<
+      ['Plain', 'Twill', 'Satin', 'Canvas', 'Knit', 'Non-Woven', 'Other']
+    >;
+    weight_gsm: Schema.Attribute.Decimal;
+    width_mm: Schema.Attribute.Integer;
+  };
+}
+
+export interface MaterialSpecsFilamentSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_material_specs_filament_specs';
+  info: {
+    description: 'Specs for 3D printing filament materials';
+    displayName: 'Filament Specs';
+    icon: 'circle';
+  };
+  attributes: {
+    bed_temp_max_c: Schema.Attribute.Integer;
+    bed_temp_min_c: Schema.Attribute.Integer;
+    diameter_mm: Schema.Attribute.Enumeration<['dia_1_75', 'dia_2_85']>;
+    drying_temp_c: Schema.Attribute.Integer;
+    drying_time_hours: Schema.Attribute.Decimal;
+    food_safe: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    material_type: Schema.Attribute.Enumeration<
+      [
+        'PLA',
+        'ABS',
+        'PETG',
+        'TPU',
+        'ASA',
+        'Nylon',
+        'PVA',
+        'HIPS',
+        'Carbon Fiber',
+        'Wood Fill',
+        'Metal Fill',
+        'Other',
+      ]
+    >;
+    print_temp_max_c: Schema.Attribute.Integer;
+    print_temp_min_c: Schema.Attribute.Integer;
+    requires_drying: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    spool_weight_g: Schema.Attribute.Integer;
+  };
+}
+
+export interface MaterialSpecsFoamSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_material_specs_foam_specs';
+  info: {
+    description: 'Specs for foam sheet and block materials';
+    displayName: 'Foam Specs';
+    icon: 'align-justify';
+  };
+  attributes: {
+    antimicrobial: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    cell_structure: Schema.Attribute.Enumeration<['Open Cell', 'Closed Cell']>;
+    density_kg_per_m3: Schema.Attribute.Decimal;
+    fire_rating: Schema.Attribute.String;
+    foam_type: Schema.Attribute.Enumeration<
+      [
+        'EVA',
+        'Polyurethane',
+        'Polystyrene',
+        'Neoprene',
+        'Memory Foam',
+        'Foam Rubber',
+        'Polyethylene',
+        'Other',
+      ]
+    >;
+    ild_hardness: Schema.Attribute.Integer;
+    max_service_temp_c: Schema.Attribute.Integer;
+  };
+}
+
+export interface MaterialSpecsLeatherSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_material_specs_leather_specs';
+  info: {
+    description: 'Specs for leather and leather-like sheet materials';
+    displayName: 'Leather Specs';
+    icon: 'book-open';
+  };
+  attributes: {
+    finish: Schema.Attribute.Enumeration<
+      ['Aniline', 'Semi-Aniline', 'Pigmented', 'Nubuck', 'Pull-Up']
+    >;
+    leather_type: Schema.Attribute.Enumeration<
+      ['Full Grain', 'Top Grain', 'Genuine', 'Bonded', 'Suede', 'Vegan', 'Faux']
+    >;
+    max_thickness_mm: Schema.Attribute.Decimal;
+    min_thickness_mm: Schema.Attribute.Decimal;
+    tanning_method: Schema.Attribute.Enumeration<
+      ['Vegetable', 'Chrome', 'Combination', 'Synthetic', 'Other']
+    >;
+    water_resistant: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface MaterialSpecsMetalSheetSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_material_specs_metal_sheet_specs';
+  info: {
+    description: 'Specs for metal sheet, plate, and stock materials';
+    displayName: 'Metal Sheet Specs';
+    icon: 'server';
+  };
+  attributes: {
+    alloy_grade: Schema.Attribute.String;
+    magnetic: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    metal_type: Schema.Attribute.Enumeration<
+      [
+        'Aluminum',
+        'Steel',
+        'Stainless Steel',
+        'Copper',
+        'Brass',
+        'Bronze',
+        'Titanium',
+        'Other',
+      ]
+    >;
+    surface_finish: Schema.Attribute.Enumeration<
+      [
+        'Mill',
+        'Brushed',
+        'Polished',
+        'Anodized',
+        'Powder Coated',
+        'Galvanized',
+        'Raw',
+      ]
+    >;
+    temper: Schema.Attribute.String;
+    weldable: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+  };
+}
+
+export interface MaterialSpecsPlywoodSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_material_specs_plywood_specs';
+  info: {
+    description: 'Specs for plywood, MDF, OSB, and other engineered wood panel products';
+    displayName: 'Plywood / Wood Panel Specs';
+    icon: 'layout';
+  };
+  attributes: {
+    core_type: Schema.Attribute.Enumeration<
+      ['Veneer Core', 'MDF Core', 'Lumber Core', 'Combination Core', 'Other']
+    >;
+    fire_rating: Schema.Attribute.String;
+    formaldehyde_class: Schema.Attribute.Enumeration<
+      ['E0', 'E1', 'E2', 'NAF', 'CARB_P2']
+    >;
+    grade: Schema.Attribute.String;
+    moisture_content_percent: Schema.Attribute.Decimal;
+    panel_type: Schema.Attribute.Enumeration<
+      [
+        'Plywood',
+        'MDF',
+        'OSB',
+        'HDF',
+        'Particleboard',
+        'Hardboard',
+        'Bamboo',
+        'Other',
+      ]
+    >;
+    surface_finish: Schema.Attribute.Enumeration<
+      ['Sanded', 'Unsanded', 'Prefinished', 'Melamine', 'Laminate', 'None']
+    >;
+    tongue_and_groove: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    wood_species: Schema.Attribute.String;
+  };
+}
+
+export interface MaterialSpecsResinSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_material_specs_resin_specs';
+  info: {
+    description: 'Specs for casting, coating, and UV resins';
+    displayName: 'Resin Specs';
+    icon: 'feather';
+  };
+  attributes: {
+    cure_time_hours: Schema.Attribute.Decimal;
+    demolding_time_hours: Schema.Attribute.Decimal;
+    food_safe: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    heat_resistant_c: Schema.Attribute.Integer;
+    max_pour_depth_mm: Schema.Attribute.Decimal;
+    mix_ratio_by_volume: Schema.Attribute.String;
+    mix_ratio_by_weight: Schema.Attribute.String;
+    pot_life_min: Schema.Attribute.Integer;
+    resin_type: Schema.Attribute.Enumeration<
+      ['Epoxy', 'Polyurethane', 'Polyester', 'UV Resin', 'Silicone', 'Other']
+    >;
+    self_leveling: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    shore_hardness: Schema.Attribute.String;
+    uv_stabilized: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
 export interface SharedCard extends Struct.ComponentSchema {
   collectionName: 'components_shared_cards';
   info: {
@@ -405,6 +653,14 @@ declare module '@strapi/strapi' {
       'machine-specs.resin-printer-specs': MachineSpecsResinPrinterSpecs;
       'machine-specs.three-d-scanner-specs': MachineSpecsThreeDScannerSpecs;
       'machine-specs.vinyl-cutter-specs': MachineSpecsVinylCutterSpecs;
+      'material-specs.acrylic-specs': MaterialSpecsAcrylicSpecs;
+      'material-specs.fabric-specs': MaterialSpecsFabricSpecs;
+      'material-specs.filament-specs': MaterialSpecsFilamentSpecs;
+      'material-specs.foam-specs': MaterialSpecsFoamSpecs;
+      'material-specs.leather-specs': MaterialSpecsLeatherSpecs;
+      'material-specs.metal-sheet-specs': MaterialSpecsMetalSheetSpecs;
+      'material-specs.plywood-specs': MaterialSpecsPlywoodSpecs;
+      'material-specs.resin-specs': MaterialSpecsResinSpecs;
       'shared.card': SharedCard;
       'shared.design-file': SharedDesignFile;
       'shared.dimensions': SharedDimensions;

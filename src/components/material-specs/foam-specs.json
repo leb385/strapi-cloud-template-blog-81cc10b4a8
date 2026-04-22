@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_material_specs_foam_specs",
+  "info": {
+    "displayName": "Foam Specs",
+    "icon": "align-justify",
+    "description": "Specs for foam sheet and block materials"
+  },
+  "options": {},
+  "attributes": {
+    "foam_type": {
+      "type": "enumeration",
+      "enum": ["EVA", "Polyurethane", "Polystyrene", "Neoprene", "Memory Foam", "Foam Rubber", "Polyethylene", "Other"]
+    },
+    "cell_structure": {
+      "type": "enumeration",
+      "enum": ["Open Cell", "Closed Cell"]
+    },
+    "density_kg_per_m3": {
+      "type": "decimal"
+    },
+    "ild_hardness": {
+      "type": "integer"
+    },
+    "fire_rating": {
+      "type": "string"
+    },
+    "max_service_temp_c": {
+      "type": "integer"
+    },
+    "antimicrobial": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

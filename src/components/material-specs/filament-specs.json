@@ -1,0 +1,49 @@
+{
+  "collectionName": "components_material_specs_filament_specs",
+  "info": {
+    "displayName": "Filament Specs",
+    "icon": "circle",
+    "description": "Specs for 3D printing filament materials"
+  },
+  "options": {},
+  "attributes": {
+    "material_type": {
+      "type": "enumeration",
+      "enum": ["PLA", "ABS", "PETG", "TPU", "ASA", "Nylon", "PVA", "HIPS", "Carbon Fiber", "Wood Fill", "Metal Fill", "Other"]
+    },
+    "diameter_mm": {
+      "type": "enumeration",
+      "enum": ["dia_1_75", "dia_2_85"]
+    },
+    "print_temp_min_c": {
+      "type": "integer"
+    },
+    "print_temp_max_c": {
+      "type": "integer"
+    },
+    "bed_temp_min_c": {
+      "type": "integer"
+    },
+    "bed_temp_max_c": {
+      "type": "integer"
+    },
+    "requires_drying": {
+      "type": "boolean",
+      "default": false
+    },
+    "drying_temp_c": {
+      "type": "integer"
+    },
+    "drying_time_hours": {
+      "type": "decimal"
+    },
+    "spool_weight_g": {
+      "type": "integer"
+    },
+    "food_safe": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

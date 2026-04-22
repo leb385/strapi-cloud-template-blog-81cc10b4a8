@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_material_specs_metal_sheet_specs",
+  "info": {
+    "displayName": "Metal Sheet Specs",
+    "icon": "server",
+    "description": "Specs for metal sheet, plate, and stock materials"
+  },
+  "options": {},
+  "attributes": {
+    "metal_type": {
+      "type": "enumeration",
+      "enum": ["Aluminum", "Steel", "Stainless Steel", "Copper", "Brass", "Bronze", "Titanium", "Other"]
+    },
+    "alloy_grade": {
+      "type": "string"
+    },
+    "temper": {
+      "type": "string"
+    },
+    "surface_finish": {
+      "type": "enumeration",
+      "enum": ["Mill", "Brushed", "Polished", "Anodized", "Powder Coated", "Galvanized", "Raw"]
+    },
+    "magnetic": {
+      "type": "boolean",
+      "default": false
+    },
+    "weldable": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "config": {}
+}

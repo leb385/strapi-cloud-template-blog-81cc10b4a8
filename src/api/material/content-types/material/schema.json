@@ -34,6 +34,8 @@
         "Foam",
         "Leather",
         "Composite",
+        "Resin",
+        "Filament",
         "Other"
       ]
     },
@@ -82,6 +84,19 @@
       "multiple": true,
       "required": false,
       "allowedTypes": ["images"]
+    },
+    "specs": {
+      "type": "dynamiczone",
+      "components": [
+        "material-specs.plywood-specs",
+        "material-specs.acrylic-specs",
+        "material-specs.metal-sheet-specs",
+        "material-specs.resin-specs",
+        "material-specs.filament-specs",
+        "material-specs.fabric-specs",
+        "material-specs.foam-specs",
+        "material-specs.leather-specs"
+      ]
     }
   }
 }

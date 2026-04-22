@@ -20,7 +20,7 @@ A Strapi v5 headless CMS for a maker/fabrication platform. It manages projects, 
 - `cnc-router-bit` — CNC router bits with diameter, shank, flutes, cut direction, bit type, geometry, material, coating; links to compatible machines + cuttable base-materials
 - `cnc-tool-holder` — CNC tool holders with holder type, taper standard, collet range, gauge length, max RPM, balance grade; links to compatible machines
 - `base-material` — Raw material science data (aluminum, ABS, steel, copper, wood, etc.) with density, tensile/yield strength, hardness, thermal/electrical properties, MSDS sheets
-- `material` — Sheet stock / cut material inventory (plywood, acrylic, etc.) with variants and machine compatibility
+- `material` — Sheet stock / cut material inventory (plywood, acrylic, metal, resin, filament, fabric, foam, leather, etc.) with variants, machine compatibility, and a `specs` dynamic zone for type-specific properties
 - `material-item` — Pre-made/pre-cut items (business card blanks, etc.) linked to a base material
 - `company` — Company entries
 - `plugin::users-permissions.user` — Extended with display_name, avatar (image), about (text)
@@ -33,6 +33,17 @@ Each component is added to the `specs` dynamic zone on the `machine` collection:
 - `machine-specs/resin-printer-specs` — Resin Printer: print_technology (MSLA/DLP/SLA/MLSA), build_volume, xy/z_resolution_um, uv_wavelength_nm, light_source, max_lift_speed_mm_per_min, fep_film
 - `machine-specs/three-d-scanner-specs` — 3D Scanner: scan_method, scan_volume, accuracy_mm, point_accuracy_mm, output_formats (json), color_capture, texture_capture
 - `machine-specs/vinyl-cutter-specs` — Vinyl Cutter: max_cutting_force_g, max_cutting_width_mm, max_media_thickness_mm, max_cutting_speed_mm_per_s, blade_offset_mm, print_and_cut
+
+## Material Specs Components (material-specs category)
+Each component is added to the `specs` dynamic zone on the `material` collection. Pick the one matching the material_category:
+- `material-specs/plywood-specs` — Wood panels: panel_type (Plywood/MDF/OSB/HDF/Particleboard/Hardboard/Bamboo), wood_species, grade, core_type, surface_finish, formaldehyde_class, moisture_content_percent, fire_rating, tongue_and_groove
+- `material-specs/acrylic-specs` — Plastic sheets: plastic_type (Acrylic/Polycarbonate/PETG/PVC/HDPE/LDPE/Polypropylene/Styrene), cast_or_extruded, uv_resistant, optical_grade, light_transmittance_percent, impact_resistant, flame_rating
+- `material-specs/metal-sheet-specs` — Metal stock: metal_type (Aluminum/Steel/Stainless Steel/Copper/Brass/Bronze/Titanium), alloy_grade, temper, surface_finish, magnetic, weldable
+- `material-specs/resin-specs` — Casting/coating resin: resin_type (Epoxy/Polyurethane/Polyester/UV Resin/Silicone), mix ratios (volume+weight), pot_life_min, cure_time_hours, demolding_time_hours, shore_hardness, max_pour_depth_mm, heat_resistant_c, uv_stabilized, food_safe, self_leveling
+- `material-specs/filament-specs` — 3D printing filament: material_type (PLA/ABS/PETG/TPU/etc.), diameter_mm (dia_1_75/dia_2_85), print/bed temp ranges, requires_drying, drying_temp/time, spool_weight_g, food_safe
+- `material-specs/fabric-specs` — Textiles: fabric_type (Natural/Synthetic/Blended/Non-Woven), fiber_content, weave, weight_gsm, width_mm, stretch (None/Two-Way/Four-Way), waterproof, fire_retardant, thread_count
+- `material-specs/foam-specs` — Foam products: foam_type (EVA/Polyurethane/Polystyrene/Neoprene/etc.), cell_structure (Open/Closed Cell), density_kg_per_m3, ild_hardness, fire_rating, max_service_temp_c, antimicrobial
+- `material-specs/leather-specs` — Leather stock: leather_type (Full Grain/Top Grain/Genuine/Bonded/Suede/Vegan/Faux), tanning_method, finish (Aniline/Semi-Aniline/Pigmented/Nubuck/Pull-Up), min/max thickness_mm, water_resistant
 
 ## Shared Components
 - `shared/card` — Display card: name, slug, tagline, description, image (used on every collection)

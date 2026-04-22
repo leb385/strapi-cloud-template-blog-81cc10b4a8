@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_material_specs_leather_specs",
+  "info": {
+    "displayName": "Leather Specs",
+    "icon": "book-open",
+    "description": "Specs for leather and leather-like sheet materials"
+  },
+  "options": {},
+  "attributes": {
+    "leather_type": {
+      "type": "enumeration",
+      "enum": ["Full Grain", "Top Grain", "Genuine", "Bonded", "Suede", "Vegan", "Faux"]
+    },
+    "tanning_method": {
+      "type": "enumeration",
+      "enum": ["Vegetable", "Chrome", "Combination", "Synthetic", "Other"]
+    },
+    "finish": {
+      "type": "enumeration",
+      "enum": ["Aniline", "Semi-Aniline", "Pigmented", "Nubuck", "Pull-Up"]
+    },
+    "min_thickness_mm": {
+      "type": "decimal"
+    },
+    "max_thickness_mm": {
+      "type": "decimal"
+    },
+    "water_resistant": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

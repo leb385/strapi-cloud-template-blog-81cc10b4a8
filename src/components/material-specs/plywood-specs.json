@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_material_specs_plywood_specs",
+  "info": {
+    "displayName": "Plywood / Wood Panel Specs",
+    "icon": "layout",
+    "description": "Specs for plywood, MDF, OSB, and other engineered wood panel products"
+  },
+  "options": {},
+  "attributes": {
+    "panel_type": {
+      "type": "enumeration",
+      "enum": ["Plywood", "MDF", "OSB", "HDF", "Particleboard", "Hardboard", "Bamboo", "Other"]
+    },
+    "wood_species": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "core_type": {
+      "type": "enumeration",
+      "enum": ["Veneer Core", "MDF Core", "Lumber Core", "Combination Core", "Other"]
+    },
+    "surface_finish": {
+      "type": "enumeration",
+      "enum": ["Sanded", "Unsanded", "Prefinished", "Melamine", "Laminate", "None"]
+    },
+    "formaldehyde_class": {
+      "type": "enumeration",
+      "enum": ["E0", "E1", "E2", "NAF", "CARB_P2"]
+    },
+    "moisture_content_percent": {
+      "type": "decimal"
+    },
+    "fire_rating": {
+      "type": "string"
+    },
+    "tongue_and_groove": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

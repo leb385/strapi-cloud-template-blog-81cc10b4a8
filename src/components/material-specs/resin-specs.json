@@ -1,0 +1,52 @@
+{
+  "collectionName": "components_material_specs_resin_specs",
+  "info": {
+    "displayName": "Resin Specs",
+    "icon": "feather",
+    "description": "Specs for casting, coating, and UV resins"
+  },
+  "options": {},
+  "attributes": {
+    "resin_type": {
+      "type": "enumeration",
+      "enum": ["Epoxy", "Polyurethane", "Polyester", "UV Resin", "Silicone", "Other"]
+    },
+    "mix_ratio_by_volume": {
+      "type": "string"
+    },
+    "mix_ratio_by_weight": {
+      "type": "string"
+    },
+    "pot_life_min": {
+      "type": "integer"
+    },
+    "cure_time_hours": {
+      "type": "decimal"
+    },
+    "demolding_time_hours": {
+      "type": "decimal"
+    },
+    "shore_hardness": {
+      "type": "string"
+    },
+    "max_pour_depth_mm": {
+      "type": "decimal"
+    },
+    "heat_resistant_c": {
+      "type": "integer"
+    },
+    "uv_stabilized": {
+      "type": "boolean",
+      "default": false
+    },
+    "food_safe": {
+      "type": "boolean",
+      "default": false
+    },
+    "self_leveling": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}
