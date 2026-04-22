@@ -3,28 +3,142 @@ import type { Schema, Struct } from '@strapi/strapi';
 export interface MachineSpecsCncSpecs extends Struct.ComponentSchema {
   collectionName: 'components_machine_specs_cnc_specs';
   info: {
-    displayName: 'CNC Specs';
+    description: 'Technical specs for CNC routing and milling machines';
+    displayName: 'CNC Router Specs';
     icon: 'cog';
   };
-  attributes: {};
+  attributes: {
+    atc_positions: Schema.Attribute.Integer;
+    automatic_tool_changer: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    controller: Schema.Attribute.String;
+    flood_coolant: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    max_rpm: Schema.Attribute.Integer;
+    min_rpm: Schema.Attribute.Integer;
+    mist_coolant: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    spindle_power_w: Schema.Attribute.Integer;
+    spindle_type: Schema.Attribute.Enumeration<
+      ['Trim Router', 'Brushless', 'Water-Cooled Spindle', 'Air-Cooled Spindle']
+    >;
+    supported_collets: Schema.Attribute.JSON;
+    work_area: Schema.Attribute.Component<'shared.dimensions', false>;
+    z_travel_mm: Schema.Attribute.Decimal;
+  };
+}
+
+export interface MachineSpecsFdmPrinterSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_machine_specs_fdm_printer_specs';
+  info: {
+    description: 'Technical specs for fused deposition modeling (FDM/FFF) 3D printers';
+    displayName: 'FDM Printer Specs';
+    icon: 'layer';
+  };
+  attributes: {
+    auto_bed_leveling: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    build_volume: Schema.Attribute.Component<'shared.dimensions', false>;
+    enclosure: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    extruder_count: Schema.Attribute.Integer;
+    extruder_type: Schema.Attribute.Enumeration<
+      ['Direct Drive', 'Bowden', 'Dual', 'Multi-Material']
+    >;
+    filament_diameter_mm: Schema.Attribute.Enumeration<
+      ['dia_1_75', 'dia_2_85']
+    >;
+    heated_bed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    layer_height_max_mm: Schema.Attribute.Decimal;
+    layer_height_min_mm: Schema.Attribute.Decimal;
+    max_bed_temp_c: Schema.Attribute.Integer;
+    max_nozzle_temp_c: Schema.Attribute.Integer;
+    max_print_speed_mm_per_s: Schema.Attribute.Integer;
+    nozzle_diameter_mm: Schema.Attribute.Decimal;
+  };
 }
 
 export interface MachineSpecsLaserSpecs extends Struct.ComponentSchema {
   collectionName: 'components_machine_specs_laser_specs';
   info: {
-    displayName: 'Laser Specs';
-    icon: 'cog';
+    description: 'Technical specs for laser cutting and engraving machines';
+    displayName: 'Laser Cutter Specs';
+    icon: 'zap';
   };
-  attributes: {};
+  attributes: {
+    air_assist: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    autofocus: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    camera: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    chiller_required: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    enclosure: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    laser_type: Schema.Attribute.Enumeration<
+      ['CO2', 'Fiber', 'Diode', 'UV', 'MOPA']
+    >;
+    max_speed_mm_per_min: Schema.Attribute.Integer;
+    pass_through: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    power_w: Schema.Attribute.Integer;
+    rotary_attachment: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    wavelength_nm: Schema.Attribute.Integer;
+    work_area: Schema.Attribute.Component<'shared.dimensions', false>;
+  };
+}
+
+export interface MachineSpecsResinPrinterSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_machine_specs_resin_printer_specs';
+  info: {
+    description: 'Technical specs for photopolymer resin 3D printers (MSLA, DLP, SLA)';
+    displayName: 'Resin Printer Specs';
+    icon: 'drop';
+  };
+  attributes: {
+    build_volume: Schema.Attribute.Component<'shared.dimensions', false>;
+    fep_film: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    light_source: Schema.Attribute.Enumeration<['LCD', 'Laser', 'Projector']>;
+    max_lift_speed_mm_per_min: Schema.Attribute.Integer;
+    print_technology: Schema.Attribute.Enumeration<
+      ['MSLA', 'DLP', 'SLA', 'MLSA']
+    >;
+    uv_wavelength_nm: Schema.Attribute.Integer;
+    xy_resolution_um: Schema.Attribute.Integer;
+    z_resolution_um: Schema.Attribute.Integer;
+  };
+}
+
+export interface MachineSpecsThreeDScannerSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_machine_specs_three_d_scanner_specs';
+  info: {
+    description: 'Technical specs for 3D scanning devices (structured light, laser, photogrammetry, CT)';
+    displayName: '3D Scanner Specs';
+    icon: 'search';
+  };
+  attributes: {
+    accuracy_mm: Schema.Attribute.Decimal;
+    color_capture: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    output_formats: Schema.Attribute.JSON;
+    point_accuracy_mm: Schema.Attribute.Decimal;
+    scan_method: Schema.Attribute.Enumeration<
+      ['Structured Light', 'Laser', 'Photogrammetry', 'CT', 'Touch Probe']
+    >;
+    scan_volume: Schema.Attribute.Component<'shared.dimensions', false>;
+    texture_capture: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+  };
 }
 
 export interface MachineSpecsVinylCutterSpecs extends Struct.ComponentSchema {
   collectionName: 'components_machine_specs_vinyl_cutter_specs';
   info: {
+    description: 'Technical specs for vinyl and media cutting plotters';
     displayName: 'Vinyl Cutter Specs';
-    icon: 'cog';
+    icon: 'scissors';
   };
-  attributes: {};
+  attributes: {
+    blade_offset_mm: Schema.Attribute.Decimal;
+    max_cutting_force_g: Schema.Attribute.Integer;
+    max_cutting_speed_mm_per_s: Schema.Attribute.Integer;
+    max_cutting_width_mm: Schema.Attribute.Integer;
+    max_media_thickness_mm: Schema.Attribute.Decimal;
+    print_and_cut: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
 }
 
 export interface SharedCard extends Struct.ComponentSchema {
@@ -286,7 +400,10 @@ declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
       'machine-specs.cnc-specs': MachineSpecsCncSpecs;
+      'machine-specs.fdm-printer-specs': MachineSpecsFdmPrinterSpecs;
       'machine-specs.laser-specs': MachineSpecsLaserSpecs;
+      'machine-specs.resin-printer-specs': MachineSpecsResinPrinterSpecs;
+      'machine-specs.three-d-scanner-specs': MachineSpecsThreeDScannerSpecs;
       'machine-specs.vinyl-cutter-specs': MachineSpecsVinylCutterSpecs;
       'shared.card': SharedCard;
       'shared.design-file': SharedDesignFile;

@@ -1,11 +1,11 @@
 {
   "kind": "collectionType",
-  "collectionName": "vinyl_cutters",
+  "collectionName": "machines",
   "info": {
-    "singularName": "vinyl-cutter",
-    "pluralName": "vinyl-cutters",
-    "displayName": "Vinyl Cutter",
-    "description": "Vinyl and media cutting plotters"
+    "singularName": "machine",
+    "pluralName": "machines",
+    "displayName": "Machines",
+    "description": "All fabrication machines — laser cutters, CNC routers, 3D printers, vinyl cutters, and scanners"
   },
   "options": {
     "draftAndPublish": false
@@ -23,24 +23,20 @@
     "description": {
       "type": "text"
     },
-    "max_cutting_force_g": {
-      "type": "integer"
+    "category": {
+      "type": "enumeration",
+      "enum": ["Laser", "CNC", "FDM Printer", "Resin Printer", "Scanner3D", "Vinyl Cutter", "Other"]
     },
-    "max_cutting_width_mm": {
-      "type": "integer"
-    },
-    "max_media_thickness_mm": {
-      "type": "decimal"
-    },
-    "max_cutting_speed_mm_per_s": {
-      "type": "integer"
-    },
-    "blade_offset_mm": {
-      "type": "decimal"
-    },
-    "print_and_cut": {
-      "type": "boolean",
-      "default": false
+    "specs": {
+      "type": "dynamiczone",
+      "components": [
+        "machine-specs.laser-specs",
+        "machine-specs.cnc-specs",
+        "machine-specs.fdm-printer-specs",
+        "machine-specs.resin-printer-specs",
+        "machine-specs.three-d-scanner-specs",
+        "machine-specs.vinyl-cutter-specs"
+      ]
     },
     "card": {
       "type": "component",
@@ -66,26 +62,38 @@
     "parent": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::vinyl-cutter.vinyl-cutter",
+      "target": "api::machine.machine",
       "inversedBy": "children"
     },
     "children": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::vinyl-cutter.vinyl-cutter",
+      "target": "api::machine.machine",
       "mappedBy": "parent"
     },
     "projects": {
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::project.project",
-      "mappedBy": "vinyl_cutters"
+      "mappedBy": "machines"
     },
     "compatible_materials": {
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::material.material",
-      "mappedBy": "compatible_vinyl_cutters"
+      "mappedBy": "compatible_machines"
+    },
+    "compatible_bits": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::cnc-router-bit.cnc-router-bit",
+      "inversedBy": "compatible_machines"
+    },
+    "supported_tool_holders": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::cnc-tool-holder.cnc-tool-holder",
+      "inversedBy": "compatible_machines"
     }
   }
 }

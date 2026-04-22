@@ -43,42 +43,7 @@
     "compatible_machines": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::machine-type.machine-type"
-    },
-    "compatible_laser_cutters": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::laser-cutter.laser-cutter",
-      "inversedBy": "compatible_materials"
-    },
-    "compatible_cnc_routers": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::cnc-router.cnc-router",
-      "inversedBy": "compatible_materials"
-    },
-    "compatible_fdm_printers": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::fdm-printer.fdm-printer",
-      "inversedBy": "compatible_materials"
-    },
-    "compatible_resin_printers": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::resin-printer.resin-printer",
-      "inversedBy": "compatible_materials"
-    },
-    "compatible_three_d_scanners": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::three-d-scanner.three-d-scanner",
-      "inversedBy": "compatible_materials"
-    },
-    "compatible_vinyl_cutters": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::vinyl-cutter.vinyl-cutter",
+      "target": "api::machine.machine",
       "inversedBy": "compatible_materials"
     },
     "color": {

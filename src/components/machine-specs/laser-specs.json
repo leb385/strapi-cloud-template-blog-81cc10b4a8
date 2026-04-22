@@ -1,10 +1,58 @@
 {
   "collectionName": "components_machine_specs_laser_specs",
   "info": {
-    "displayName": "Laser Specs",
-    "icon": "cog"
+    "displayName": "Laser Cutter Specs",
+    "icon": "zap",
+    "description": "Technical specs for laser cutting and engraving machines"
   },
   "options": {},
-  "attributes": {},
+  "attributes": {
+    "laser_type": {
+      "type": "enumeration",
+      "enum": ["CO2", "Fiber", "Diode", "UV", "MOPA"]
+    },
+    "wavelength_nm": {
+      "type": "integer"
+    },
+    "power_w": {
+      "type": "integer"
+    },
+    "work_area": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "max_speed_mm_per_min": {
+      "type": "integer"
+    },
+    "air_assist": {
+      "type": "boolean",
+      "default": false
+    },
+    "rotary_attachment": {
+      "type": "boolean",
+      "default": false
+    },
+    "enclosure": {
+      "type": "boolean",
+      "default": false
+    },
+    "pass_through": {
+      "type": "boolean",
+      "default": false
+    },
+    "autofocus": {
+      "type": "boolean",
+      "default": false
+    },
+    "camera": {
+      "type": "boolean",
+      "default": false
+    },
+    "chiller_required": {
+      "type": "boolean",
+      "default": false
+    }
+  },
   "config": {}
 }

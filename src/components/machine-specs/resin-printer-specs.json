@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_machine_specs_resin_printer_specs",
+  "info": {
+    "displayName": "Resin Printer Specs",
+    "icon": "drop",
+    "description": "Technical specs for photopolymer resin 3D printers (MSLA, DLP, SLA)"
+  },
+  "options": {},
+  "attributes": {
+    "print_technology": {
+      "type": "enumeration",
+      "enum": ["MSLA", "DLP", "SLA", "MLSA"]
+    },
+    "build_volume": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "xy_resolution_um": {
+      "type": "integer"
+    },
+    "z_resolution_um": {
+      "type": "integer"
+    },
+    "uv_wavelength_nm": {
+      "type": "integer"
+    },
+    "light_source": {
+      "type": "enumeration",
+      "enum": ["LCD", "Laser", "Projector"]
+    },
+    "max_lift_speed_mm_per_min": {
+      "type": "integer"
+    },
+    "fep_film": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,58 @@
+{
+  "collectionName": "components_machine_specs_fdm_printer_specs",
+  "info": {
+    "displayName": "FDM Printer Specs",
+    "icon": "layer",
+    "description": "Technical specs for fused deposition modeling (FDM/FFF) 3D printers"
+  },
+  "options": {},
+  "attributes": {
+    "build_volume": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "nozzle_diameter_mm": {
+      "type": "decimal"
+    },
+    "max_nozzle_temp_c": {
+      "type": "integer"
+    },
+    "heated_bed": {
+      "type": "boolean",
+      "default": false
+    },
+    "max_bed_temp_c": {
+      "type": "integer"
+    },
+    "filament_diameter_mm": {
+      "type": "enumeration",
+      "enum": ["dia_1_75", "dia_2_85"]
+    },
+    "extruder_type": {
+      "type": "enumeration",
+      "enum": ["Direct Drive", "Bowden", "Dual", "Multi-Material"]
+    },
+    "extruder_count": {
+      "type": "integer"
+    },
+    "max_print_speed_mm_per_s": {
+      "type": "integer"
+    },
+    "layer_height_min_mm": {
+      "type": "decimal"
+    },
+    "layer_height_max_mm": {
+      "type": "decimal"
+    },
+    "auto_bed_leveling": {
+      "type": "boolean",
+      "default": false
+    },
+    "enclosure": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

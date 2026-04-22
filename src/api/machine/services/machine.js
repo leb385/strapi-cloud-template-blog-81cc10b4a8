@@ -2,4 +2,4 @@
 
 const { createCoreService } = require('@strapi/strapi').factories;
 
-module.exports = createCoreService('api::cnc-router.cnc-router');
+module.exports = createCoreService('api::machine.machine');

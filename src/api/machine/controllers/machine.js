@@ -2,4 +2,4 @@
 
 const { createCoreController } = require('@strapi/strapi').factories;
 
-module.exports = createCoreController('api::cnc-router.cnc-router');
+module.exports = createCoreController('api::machine.machine');

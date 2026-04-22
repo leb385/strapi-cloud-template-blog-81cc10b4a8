@@ -2,9 +2,30 @@
   "collectionName": "components_machine_specs_vinyl_cutter_specs",
   "info": {
     "displayName": "Vinyl Cutter Specs",
-    "icon": "cog"
+    "icon": "scissors",
+    "description": "Technical specs for vinyl and media cutting plotters"
   },
   "options": {},
-  "attributes": {},
+  "attributes": {
+    "max_cutting_force_g": {
+      "type": "integer"
+    },
+    "max_cutting_width_mm": {
+      "type": "integer"
+    },
+    "max_media_thickness_mm": {
+      "type": "decimal"
+    },
+    "max_cutting_speed_mm_per_s": {
+      "type": "integer"
+    },
+    "blade_offset_mm": {
+      "type": "decimal"
+    },
+    "print_and_cut": {
+      "type": "boolean",
+      "default": false
+    }
+  },
   "config": {}
 }

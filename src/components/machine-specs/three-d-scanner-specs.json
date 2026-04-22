@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_machine_specs_three_d_scanner_specs",
+  "info": {
+    "displayName": "3D Scanner Specs",
+    "icon": "search",
+    "description": "Technical specs for 3D scanning devices (structured light, laser, photogrammetry, CT)"
+  },
+  "options": {},
+  "attributes": {
+    "scan_method": {
+      "type": "enumeration",
+      "enum": ["Structured Light", "Laser", "Photogrammetry", "CT", "Touch Probe"]
+    },
+    "scan_volume": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "accuracy_mm": {
+      "type": "decimal"
+    },
+    "point_accuracy_mm": {
+      "type": "decimal"
+    },
+    "output_formats": {
+      "type": "json"
+    },
+    "color_capture": {
+      "type": "boolean",
+      "default": false
+    },
+    "texture_capture": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

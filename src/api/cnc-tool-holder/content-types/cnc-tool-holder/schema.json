@@ -65,10 +65,10 @@
       "required": false,
       "allowedTypes": ["images"]
     },
-    "compatible_routers": {
+    "compatible_machines": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::cnc-router.cnc-router",
+      "target": "api::machine.machine",
       "mappedBy": "supported_tool_holders"
     }
   }

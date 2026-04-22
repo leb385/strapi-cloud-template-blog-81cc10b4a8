@@ -1,10 +1,54 @@
 {
   "collectionName": "components_machine_specs_cnc_specs",
   "info": {
-    "displayName": "CNC Specs",
-    "icon": "cog"
+    "displayName": "CNC Router Specs",
+    "icon": "cog",
+    "description": "Technical specs for CNC routing and milling machines"
   },
   "options": {},
-  "attributes": {},
+  "attributes": {
+    "spindle_type": {
+      "type": "enumeration",
+      "enum": ["Trim Router", "Brushless", "Water-Cooled Spindle", "Air-Cooled Spindle"]
+    },
+    "spindle_power_w": {
+      "type": "integer"
+    },
+    "max_rpm": {
+      "type": "integer"
+    },
+    "min_rpm": {
+      "type": "integer"
+    },
+    "work_area": {
+      "type": "component",
+      "component": "shared.dimensions",
+      "repeatable": false
+    },
+    "z_travel_mm": {
+      "type": "decimal"
+    },
+    "automatic_tool_changer": {
+      "type": "boolean",
+      "default": false
+    },
+    "atc_positions": {
+      "type": "integer"
+    },
+    "controller": {
+      "type": "string"
+    },
+    "supported_collets": {
+      "type": "json"
+    },
+    "flood_coolant": {
+      "type": "boolean",
+      "default": false
+    },
+    "mist_coolant": {
+      "type": "boolean",
+      "default": false
+    }
+  },
   "config": {}
 }

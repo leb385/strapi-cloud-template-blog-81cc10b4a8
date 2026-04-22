@@ -34,7 +34,7 @@
     "compatible_machines": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::machine-type.machine-type"
+      "target": "api::machine.machine"
     },
     "dimensions": {
       "type": "component",
