@@ -12,16 +12,10 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "name": {
-      "type": "string",
-      "required": true
-    },
-    "slug": {
-      "type": "uid",
-      "targetField": "name"
-    },
-    "description": {
-      "type": "text"
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
     },
     "holder_type": {
       "type": "enumeration",
@@ -48,11 +42,6 @@
     },
     "balance_grade": {
       "type": "string"
-    },
-    "card": {
-      "type": "component",
-      "component": "shared.card",
-      "repeatable": false
     },
     "purchaseable": {
       "type": "component",

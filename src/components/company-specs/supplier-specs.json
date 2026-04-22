@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_company_specs_supplier_specs",
+  "info": {
+    "displayName": "Supplier Specs",
+    "icon": "truck",
+    "description": "Details for distributors and wholesale suppliers"
+  },
+  "options": {},
+  "attributes": {
+    "supply_regions": {
+      "type": "json"
+    },
+    "lead_time_days_min": {
+      "type": "integer"
+    },
+    "lead_time_days_max": {
+      "type": "integer"
+    },
+    "minimum_order_quantity": {
+      "type": "integer"
+    },
+    "minimum_order_value": {
+      "type": "decimal"
+    },
+    "shipping_methods": {
+      "type": "json"
+    },
+    "dropshipping_available": {
+      "type": "boolean",
+      "default": false
+    },
+    "net_terms": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

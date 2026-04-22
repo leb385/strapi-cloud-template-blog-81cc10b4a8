@@ -483,7 +483,6 @@ export interface ApiBaseMaterialBaseMaterial
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     density_kg_per_m3: Schema.Attribute.Decimal;
-    description: Schema.Attribute.Text;
     electrical_conductivity: Schema.Attribute.Enumeration<
       ['Conductor', 'Semiconductor', 'Insulator']
     >;
@@ -516,10 +515,8 @@ export interface ApiBaseMaterialBaseMaterial
     max_service_temp_c: Schema.Attribute.Integer;
     melting_point_c: Schema.Attribute.Integer;
     msds_sheet: Schema.Attribute.Media<'files' | 'images'>;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
     notes: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID<'name'>;
     specific_gravity: Schema.Attribute.Decimal;
     tensile_strength_mpa: Schema.Attribute.Decimal;
     thermal_conductivity_w_per_mk: Schema.Attribute.Decimal;
@@ -543,20 +540,18 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    card: Schema.Attribute.Component<'shared.card', false>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::category.category'
     > &
       Schema.Attribute.Private;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
     projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -610,7 +605,6 @@ export interface ApiCncRouterBitCncRouterBit
       'api::base-material.base-material'
     >;
     cutting_length_mm: Schema.Attribute.Decimal;
-    description: Schema.Attribute.Text;
     diameter_mm: Schema.Attribute.Decimal & Schema.Attribute.Required;
     flutes: Schema.Attribute.Integer;
     geometry: Schema.Attribute.Enumeration<
@@ -624,12 +618,10 @@ export interface ApiCncRouterBitCncRouterBit
     > &
       Schema.Attribute.Private;
     max_rpm: Schema.Attribute.Integer;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
     overall_length_mm: Schema.Attribute.Decimal;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
     shank_diameter_mm: Schema.Attribute.Decimal;
-    slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -660,7 +652,6 @@ export interface ApiCncToolHolderCncToolHolder
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
     gauge_length_mm: Schema.Attribute.Decimal;
     holder_type: Schema.Attribute.Enumeration<
       [
@@ -682,10 +673,8 @@ export interface ApiCncToolHolderCncToolHolder
     > &
       Schema.Attribute.Private;
     max_rpm: Schema.Attribute.Integer;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
-    slug: Schema.Attribute.UID<'name'>;
     taper_size: Schema.Attribute.String;
     taper_standard: Schema.Attribute.Enumeration<
       ['ISO', 'BT', 'HSK', 'CAT', 'R8', 'Custom']
@@ -699,6 +688,7 @@ export interface ApiCncToolHolderCncToolHolder
 export interface ApiCompanyCompany extends Struct.CollectionTypeSchema {
   collectionName: 'companies';
   info: {
+    description: 'Manufacturers, suppliers, retailers, and project source platforms';
     displayName: 'Companies';
     pluralName: 'companies';
     singularName: 'company';
@@ -717,75 +707,19 @@ export interface ApiCompanyCompany extends Struct.CollectionTypeSchema {
       'api::company.company'
     > &
       Schema.Attribute.Private;
-    logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
-    Name: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    Type: Schema.Attribute.Enumeration<
-      ['Manufacturer', 'Supplier', 'Project Source']
+    specs: Schema.Attribute.DynamicZone<
+      [
+        'company-specs.manufacturer-specs',
+        'company-specs.supplier-specs',
+        'company-specs.retailer-specs',
+        'company-specs.project-source-specs',
+      ]
     >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    Website: Schema.Attribute.String;
-  };
-}
-
-export interface ApiFilamentFilament extends Struct.CollectionTypeSchema {
-  collectionName: 'filaments';
-  info: {
-    description: '3D printing filament products';
-    displayName: 'Filament';
-    pluralName: 'filaments';
-    singularName: 'filament';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    bed_temp_max: Schema.Attribute.Integer;
-    bed_temp_min: Schema.Attribute.Integer;
-    card: Schema.Attribute.Component<'shared.card', false>;
-    color: Schema.Attribute.String;
-    color_hex: Schema.Attribute.String;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
-    images: Schema.Attribute.Media<'images', true>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::filament.filament'
-    > &
-      Schema.Attribute.Private;
-    material_type: Schema.Attribute.Enumeration<
-      [
-        'PLA',
-        'ABS',
-        'PETG',
-        'TPU',
-        'ASA',
-        'Nylon',
-        'PVA',
-        'HIPS',
-        'Resin',
-        'Carbon Fiber',
-        'Wood Fill',
-        'Metal Fill',
-        'Other',
-      ]
-    > &
-      Schema.Attribute.Required;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
-    print_temp_max: Schema.Attribute.Integer;
-    print_temp_min: Schema.Attribute.Integer;
-    product_info: Schema.Attribute.Component<'shared.product-info', false>;
-    publishedAt: Schema.Attribute.DateTime;
-    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
-    slug: Schema.Attribute.UID<'name'>;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
+    website: Schema.Attribute.String;
   };
 }
 
@@ -857,7 +791,6 @@ export interface ApiMachineMachine extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
     images: Schema.Attribute.Media<'images', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -866,12 +799,10 @@ export interface ApiMachineMachine extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     machine_common: Schema.Attribute.Component<'shared.machine-common', false>;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
     parent: Schema.Attribute.Relation<'manyToOne', 'api::machine.machine'>;
     projects: Schema.Attribute.Relation<'manyToMany', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
-    slug: Schema.Attribute.UID<'name'>;
     specs: Schema.Attribute.DynamicZone<
       [
         'machine-specs.laser-specs',
@@ -886,50 +817,6 @@ export interface ApiMachineMachine extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::cnc-tool-holder.cnc-tool-holder'
     >;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiMaterialItemMaterialItem
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'material_items';
-  info: {
-    description: 'Pre-made or pre-cut material items (business card blanks, coasters, etc.)';
-    displayName: 'Material Item';
-    pluralName: 'material-items';
-    singularName: 'material-item';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    card: Schema.Attribute.Component<'shared.card', false>;
-    compatible_machines: Schema.Attribute.Relation<
-      'manyToMany',
-      'api::machine.machine'
-    >;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
-    dimensions: Schema.Attribute.Component<'shared.dimensions', false>;
-    images: Schema.Attribute.Media<'images', true>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::material-item.material-item'
-    > &
-      Schema.Attribute.Private;
-    material: Schema.Attribute.Relation<'manyToOne', 'api::material.material'>;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
-    product_info: Schema.Attribute.Component<'shared.product-info', false>;
-    publishedAt: Schema.Attribute.DateTime;
-    purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
-    quantity_per_pack: Schema.Attribute.Integer;
-    slug: Schema.Attribute.UID<'name'>;
-    subcategory: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -958,7 +845,6 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
     dimensions: Schema.Attribute.Component<'shared.dimensions', false>;
     images: Schema.Attribute.Media<'images', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -982,11 +868,9 @@ export interface ApiMaterialMaterial extends Struct.CollectionTypeSchema {
         'Other',
       ]
     >;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
     product_info: Schema.Attribute.Component<'shared.product-info', false>;
     publishedAt: Schema.Attribute.DateTime;
     purchaseable: Schema.Attribute.Component<'shared.purchaseable', false>;
-    slug: Schema.Attribute.UID<'name'>;
     specs: Schema.Attribute.DynamicZone<
       [
         'material-specs.plywood-specs',
@@ -1032,7 +916,6 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
     design_files: Schema.Attribute.Component<'shared.design-file', true>;
     difficulty_level: Schema.Attribute.Enumeration<
       ['Beginner', 'Intermediate', 'Advanced', 'Expert']
@@ -1045,13 +928,11 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     machines: Schema.Attribute.Relation<'manyToMany', 'api::machine.machine'>;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
     required_materials: Schema.Attribute.Component<
       'shared.material-quantity',
       true
     >;
-    slug: Schema.Attribute.UID<'name'>;
     tutorial_steps: Schema.Attribute.Component<'shared.tutorial-step', true>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1553,10 +1434,8 @@ declare module '@strapi/strapi' {
       'api::cnc-router-bit.cnc-router-bit': ApiCncRouterBitCncRouterBit;
       'api::cnc-tool-holder.cnc-tool-holder': ApiCncToolHolderCncToolHolder;
       'api::company.company': ApiCompanyCompany;
-      'api::filament.filament': ApiFilamentFilament;
       'api::global.global': ApiGlobalGlobal;
       'api::machine.machine': ApiMachineMachine;
-      'api::material-item.material-item': ApiMaterialItemMaterialItem;
       'api::material.material': ApiMaterialMaterial;
       'api::project.project': ApiProjectProject;
       'plugin::content-releases.release': PluginContentReleasesRelease;

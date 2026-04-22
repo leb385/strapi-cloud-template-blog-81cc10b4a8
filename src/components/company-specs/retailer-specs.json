@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_company_specs_retailer_specs",
+  "info": {
+    "displayName": "Retailer Specs",
+    "icon": "store",
+    "description": "Details for retail stores selling to end consumers"
+  },
+  "options": {},
+  "attributes": {
+    "store_type": {
+      "type": "enumeration",
+      "enum": ["Online", "Brick and Mortar", "Both"]
+    },
+    "regions_served": {
+      "type": "json"
+    },
+    "return_window_days": {
+      "type": "integer"
+    },
+    "return_policy": {
+      "type": "text"
+    },
+    "price_match": {
+      "type": "boolean",
+      "default": false
+    },
+    "loyalty_program": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

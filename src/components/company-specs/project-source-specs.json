@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_company_specs_project_source_specs",
+  "info": {
+    "displayName": "Project Source Specs",
+    "icon": "link",
+    "description": "Details for platforms or individuals that publish maker project files and designs"
+  },
+  "options": {},
+  "attributes": {
+    "source_url": {
+      "type": "string"
+    },
+    "license_type": {
+      "type": "enumeration",
+      "enum": ["MIT", "CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-ND", "GPL", "Proprietary", "Other"]
+    },
+    "original_author": {
+      "type": "string"
+    },
+    "is_remix": {
+      "type": "boolean",
+      "default": false
+    },
+    "original_source_url": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

@@ -1,5 +1,93 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface CompanySpecsManufacturerSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_company_specs_manufacturer_specs';
+  info: {
+    description: 'Details for companies that design and manufacture products';
+    displayName: 'Manufacturer Specs';
+    icon: 'briefcase';
+  };
+  attributes: {
+    authorized_dealer: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    certifications: Schema.Attribute.JSON;
+    country_of_origin: Schema.Attribute.String;
+    founded_year: Schema.Attribute.Integer;
+    hq_address: Schema.Attribute.Text;
+    support_email: Schema.Attribute.Email;
+    support_phone: Schema.Attribute.String;
+    warranty_info: Schema.Attribute.Text;
+  };
+}
+
+export interface CompanySpecsProjectSourceSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_company_specs_project_source_specs';
+  info: {
+    description: 'Details for platforms or individuals that publish maker project files and designs';
+    displayName: 'Project Source Specs';
+    icon: 'link';
+  };
+  attributes: {
+    is_remix: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    license_type: Schema.Attribute.Enumeration<
+      [
+        'MIT',
+        'CC0',
+        'CC BY',
+        'CC BY-SA',
+        'CC BY-NC',
+        'CC BY-ND',
+        'GPL',
+        'Proprietary',
+        'Other',
+      ]
+    >;
+    original_author: Schema.Attribute.String;
+    original_source_url: Schema.Attribute.String;
+    source_url: Schema.Attribute.String;
+  };
+}
+
+export interface CompanySpecsRetailerSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_company_specs_retailer_specs';
+  info: {
+    description: 'Details for retail stores selling to end consumers';
+    displayName: 'Retailer Specs';
+    icon: 'store';
+  };
+  attributes: {
+    loyalty_program: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    price_match: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    regions_served: Schema.Attribute.JSON;
+    return_policy: Schema.Attribute.Text;
+    return_window_days: Schema.Attribute.Integer;
+    store_type: Schema.Attribute.Enumeration<
+      ['Online', 'Brick and Mortar', 'Both']
+    >;
+  };
+}
+
+export interface CompanySpecsSupplierSpecs extends Struct.ComponentSchema {
+  collectionName: 'components_company_specs_supplier_specs';
+  info: {
+    description: 'Details for distributors and wholesale suppliers';
+    displayName: 'Supplier Specs';
+    icon: 'truck';
+  };
+  attributes: {
+    dropshipping_available: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    lead_time_days_max: Schema.Attribute.Integer;
+    lead_time_days_min: Schema.Attribute.Integer;
+    minimum_order_quantity: Schema.Attribute.Integer;
+    minimum_order_value: Schema.Attribute.Decimal;
+    net_terms: Schema.Attribute.String;
+    shipping_methods: Schema.Attribute.JSON;
+    supply_regions: Schema.Attribute.JSON;
+  };
+}
+
 export interface MachineSpecsCncSpecs extends Struct.ComponentSchema {
   collectionName: 'components_machine_specs_cnc_specs';
   info: {
@@ -483,10 +571,6 @@ export interface SharedMaterialQuantity extends Struct.ComponentSchema {
   attributes: {
     material: Schema.Attribute.Relation<'manyToOne', 'api::material.material'> &
       Schema.Attribute.Required;
-    material_item: Schema.Attribute.Relation<
-      'manyToOne',
-      'api::material-item.material-item'
-    >;
     notes: Schema.Attribute.String;
     quantity: Schema.Attribute.Decimal;
     unit: Schema.Attribute.Enumeration<
@@ -647,6 +731,10 @@ export interface SharedTutorialSubStep extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'company-specs.manufacturer-specs': CompanySpecsManufacturerSpecs;
+      'company-specs.project-source-specs': CompanySpecsProjectSourceSpecs;
+      'company-specs.retailer-specs': CompanySpecsRetailerSpecs;
+      'company-specs.supplier-specs': CompanySpecsSupplierSpecs;
       'machine-specs.cnc-specs': MachineSpecsCncSpecs;
       'machine-specs.fdm-printer-specs': MachineSpecsFdmPrinterSpecs;
       'machine-specs.laser-specs': MachineSpecsLaserSpecs;

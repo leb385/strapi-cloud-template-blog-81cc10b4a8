@@ -12,16 +12,10 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "name": {
-      "type": "string",
-      "required": true
-    },
-    "slug": {
-      "type": "uid",
-      "targetField": "name"
-    },
-    "description": {
-      "type": "text"
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
     },
     "material_category": {
       "type": "enumeration",
@@ -42,17 +36,17 @@
     "subcategory": {
       "type": "string"
     },
-    "compatible_machines": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::machine.machine",
-      "inversedBy": "compatible_materials"
-    },
     "color": {
       "type": "string"
     },
     "color_hex": {
       "type": "string"
+    },
+    "compatible_machines": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::machine.machine",
+      "inversedBy": "compatible_materials"
     },
     "dimensions": {
       "type": "component",
@@ -63,11 +57,6 @@
       "type": "component",
       "component": "shared.material-variant",
       "repeatable": true
-    },
-    "card": {
-      "type": "component",
-      "component": "shared.card",
-      "repeatable": false
     },
     "purchaseable": {
       "type": "component",

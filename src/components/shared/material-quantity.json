@@ -12,11 +12,6 @@
       "target": "api::material.material",
       "required": true
     },
-    "material_item": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::material-item.material-item"
-    },
     "quantity": {
       "type": "decimal"
     },

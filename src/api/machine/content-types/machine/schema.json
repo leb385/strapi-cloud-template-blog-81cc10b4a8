@@ -12,16 +12,10 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "name": {
-      "type": "string",
-      "required": true
-    },
-    "slug": {
-      "type": "uid",
-      "targetField": "name"
-    },
-    "description": {
-      "type": "text"
+    "card": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": false
     },
     "category": {
       "type": "enumeration",
@@ -37,11 +31,6 @@
         "machine-specs.three-d-scanner-specs",
         "machine-specs.vinyl-cutter-specs"
       ]
-    },
-    "card": {
-      "type": "component",
-      "component": "shared.card",
-      "repeatable": false
     },
     "purchaseable": {
       "type": "component",

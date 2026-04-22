@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_company_specs_manufacturer_specs",
+  "info": {
+    "displayName": "Manufacturer Specs",
+    "icon": "briefcase",
+    "description": "Details for companies that design and manufacture products"
+  },
+  "options": {},
+  "attributes": {
+    "country_of_origin": {
+      "type": "string"
+    },
+    "founded_year": {
+      "type": "integer"
+    },
+    "hq_address": {
+      "type": "text"
+    },
+    "authorized_dealer": {
+      "type": "boolean",
+      "default": false
+    },
+    "support_email": {
+      "type": "email"
+    },
+    "support_phone": {
+      "type": "string"
+    },
+    "warranty_info": {
+      "type": "text"
+    },
+    "certifications": {
+      "type": "json"
+    }
+  },
+  "config": {}
+}
