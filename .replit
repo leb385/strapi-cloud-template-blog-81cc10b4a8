@@ -18,6 +18,8 @@ JWT_SECRET = "yXcNSQC6duZ4PlvelQ3uHOQ9Z+P2hyDWTjSo9T8xvL8="
 
 [userenv.production]
 DATABASE_CLIENT = "postgres"
+DATABASE_SSL = "true"
+DATABASE_SSL_REJECT_UNAUTHORIZED = "false"
 
 [workflows]
 runButton = "Project"
